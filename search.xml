@@ -3236,6 +3236,54 @@ a. Prompt 动态组装器：动态拼装模块化的系统规则（如读取 <a 
       </categories>
   </entry>
   <entry>
+    <title>关于 Agent 的几点随想：协作、个人资产与场景差异</title>
+    <url>/posts/a6e61105/</url>
+    <content><![CDATA[<p>最近在使用和实现 Agent 的过程中，有几个想法越来越清晰，先记下来。它们还算不上一套完整的方法论，更多是我对 Agent 应该解决什么问题、个人又应该保留什么的判断。</p>
+<span id="more"></span>
+<h2 id="一-agent-的功能可以沿着横向和纵向两个方向看"><a class="markdownIt-Anchor" href="#一-agent-的功能可以沿着横向和纵向两个方向看"></a> 一、Agent 的功能，可以沿着横向和纵向两个方向看</h2>
+<h3 id="横向打通平台也打通人与人的工作"><a class="markdownIt-Anchor" href="#横向打通平台也打通人与人的工作"></a> 横向：打通平台，也打通人与人的工作</h3>
+<p>一个人的工作往往散落在很多平台里：在聊天软件里接到需求，在文档里查背景，在项目系统里跟踪任务，再到代码仓库或者业务系统里完成操作。平台各自都能用，平台之间的衔接却经常要靠人来做。</p>
+<p>所以我觉得，Agent 的一类重要价值，就是把这些链路串起来。它需要知道的不只是某个平台的操作方法，还包括上一步的结果如何成为下一步的输入，以及这件事做到什么程度才算完成。</p>
+<p>再往前想一步，工作链路里还有其他人。比如财务提供成本口径，业务负责人确认需求，设计师交付素材。从协作接口的角度看，<strong>其他人的工作，也可以被抽象成一个“平台”</strong>：我向对方提出请求，对方处理，再把结果交付回来。</p>
+<p>但这样一来，真正有意思的问题就出现了：这个“其他人平台”，到底应该怎样定义？</p>
+<p>我觉得至少需要说清楚：对方负责什么，需要我提供什么材料，有权决定什么，什么时候可能回复，以及什么样的回复才算完成。比如“找财务确认成本”，就远不如“请负责标准成本的同事，基于这份物料清单确认损耗口径，并说明适用范围”来得明确。</p>
+<p>这里抽象的是人的协作方式。人的时间、判断和意愿，都需要被保留在这个接口里。请求可以被拒绝，可以要求补充信息，也可能需要转给另一个人。Agent 如果只学会发消息，却不知道如何等待、追问和交接，这条链路仍然没有打通。</p>
+<p>研究里已经有相近的尝试。<a href="https://arxiv.org/abs/2602.15831">A2H：Agent-to-Human Protocol for AI Agent</a> 这篇预印本提出用 Human Card 描述和发现人，并约定 Agent 何时、为何、通过什么渠道联系人。这和上面的想法有所呼应，不过，具体业务中的职责、授权和交付标准，仍然需要另外定义。</p>
+<h3 id="纵向企业-项目和个人的要求如何共同生效"><a class="markdownIt-Anchor" href="#纵向企业-项目和个人的要求如何共同生效"></a> 纵向：企业、项目和个人的要求如何共同生效</h3>
+<p>横向解决“和谁、通过什么系统一起做事”，纵向则要解决“按照谁的要求做事”。</p>
+<p>企业有企业的规范，项目有项目的约定，个人也有自己的工作习惯。比如企业要求敏感数据不能外发，项目规定交付模板和审批流程，个人希望先看摘要、再看明细。Agent 执行一个任务时，这几层要求可能同时存在，也可能互相冲突。</p>
+<p>所以，纵向打通不能只理解为把几份规范一起塞进上下文。还需要明确：哪些是必须遵守的边界，哪些是可以调整的默认配置，谁有权修改，例外由谁批准，以及更新后如何让正在执行的任务获得新要求。</p>
+<p>我的倾向是：企业明确不可越过的边界，项目在边界内定义具体流程，个人再配置自己的工作方式。遇到冲突时，Agent 应该能够说明冲突来自哪里，并交给有权限的人处理。涉及访问权限的要求，还需要由实际系统执行。</p>
+<p><strong>横向是工作如何流转，纵向是要求如何生效。</strong> 这两个方向接起来，Agent 才有可能真正进入组织的工作过程。</p>
+<h2 id="二-personal-agent-会很重要因为记忆和-skill-应该掌握在自己手里"><a class="markdownIt-Anchor" href="#二-personal-agent-会很重要因为记忆和-skill-应该掌握在自己手里"></a> 二、Personal Agent 会很重要，因为记忆和 Skill 应该掌握在自己手里</h2>
+<p>我一直觉得，Personal Agent 会是一个非常重要的发展方向。</p>
+<p>现在使用一个个 Agent 工具或平台，往往意味着要不断把项目背景交给它们：这个项目为什么这样做，之前否定过什么方案，我习惯怎样表达，哪些步骤已经形成了固定方法。用得越久，积累得越多，换平台时也越难带走。</p>
+<p>这些东西里，项目记忆记录了我的工作经历，Skill 沉淀了我的工作方法。<strong>它们已经是个人资产的一部分。</strong></p>
+<p>至少对我自己来说，我更希望有一个本地的 Agent，让这些记忆和 Skill 在自己的电脑里形成闭环。我可以查看、修改、备份，也可以换一个模型或工具继续使用。我不希望换了平台，就要重新解释一遍自己，更不希望长期积累的方法只能在某个平台内部生效。</p>
+<p>这也是我对 Personal Agent 的期待：它能够长期替我维护这些资产，再根据需要连接不同的工具和服务。模型可以换，服务可以换，项目积累能够留下来。</p>
+<p><a href="https://www.letta.com/blog/context-repositories/">Letta 的 Context Repositories</a> 已经在尝试用 Git 管理记忆，并让 Letta Code 在本地文件系统中保留记忆副本。这说明把记忆做成可管理文件是一条具体的技术路径。不过，它包含服务端和同步机制，不能直接等同于我期待的纯本地闭环。</p>
+<p>我说的“本地”，主要是记忆和 Skill 的存储、维护与使用决定权在自己手里。调用云端模型时，仍然要决定哪些上下文会被发送出去；企业项目中的资料，也要遵守相应的归属和访问规则。</p>
+<p>我没有依据断言所有用户都会这样选择。但对长期处理多个项目、不断积累工作方法的人来说，我判断，能够自己掌握这些资产，会成为选择 Agent 时越来越重要的理由。</p>
+<h2 id="三-agent-的基本工程并不复杂但没有统一的实现答案"><a class="markdownIt-Anchor" href="#三-agent-的基本工程并不复杂但没有统一的实现答案"></a> 三、Agent 的基本工程并不复杂，但没有统一的实现答案</h2>
+<p>从基本结构看，Agent 没有那么神秘：理解目标，选择工具，执行操作，根据反馈决定下一步。做出这个循环，本身未必需要一个很庞大的工程。</p>
+<p><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 在《Building effective agents》</a> 中也提到，成功的实现经常采用简单、可组合的模式，并建议根据实际效果逐步增加复杂度。我比较认同这个出发点。</p>
+<p>但基本结构相似，不代表不同场景可以套用同一套实现。</p>
+<p>比如一个工作类 Agent，可能需要围绕文档、表格、业务系统和审批流程来组织任务。它关心数据口径、权限、交付物是否正确，以及遇到问题后能否追溯。</p>
+<p>一个视频类 Agent，则可能围绕脚本、分镜、素材、生成、剪辑和预览来组织任务。它需要处理画面与声音的一致性，也要支持用户反复调整某个镜头。它的任务状态、反馈方式和完成标准，都会和工作类 Agent 很不一样。</p>
+<p>两者可以共享模型调用、任务记录等基础能力，但工具设计、记忆内容和执行流程，需要围绕各自的场景来做。把视频生成简单换成一个工具，未必就能让工作类 Agent 自然变成好用的视频类 Agent。</p>
+<p>因此，我目前的判断是：<strong>Agent 的基本循环可以很简单，复杂度更多来自它要进入的具体工作。</strong> 稳定交付所需的权限、恢复、评估和交互，也会随场景变化。</p>
+<p>如果以后自己做一个长期使用的 Personal Agent，我会先让它做好几条真实的工作链路，逐步积累自己的记忆和 Skill。至于它最终长成什么样，应该由这些具体工作来决定。</p>
+]]></content>
+      <categories>
+        <category>Agent</category>
+      </categories>
+      <tags>
+        <tag>Agent</tag>
+        <tag>Personal Agent</tag>
+        <tag>人机协作</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Agent 记忆：国内外研究现状摘录</title>
     <url>/posts/919f4718/</url>
     <content><![CDATA[<h2 id="一-认知架构中的记忆coala-与通用-agent-范式"><a class="markdownIt-Anchor" href="#一-认知架构中的记忆coala-与通用-agent-范式"></a> 一、认知架构中的记忆：CoALA 与通用 Agent 范式</h2>
@@ -3294,54 +3342,6 @@ DAM-LLM 一类架构中，路由智能体负责判断是直接生成响应、从
       <categories>
         <category>MachineLearning</category>
       </categories>
-  </entry>
-  <entry>
-    <title>关于 Agent 的几点随想：协作、个人资产与场景差异</title>
-    <url>/posts/a6e61105/</url>
-    <content><![CDATA[<p>最近在使用和实现 Agent 的过程中，有几个想法越来越清晰，先记下来。它们还算不上一套完整的方法论，更多是我对 Agent 应该解决什么问题、个人又应该保留什么的判断。</p>
-<span id="more"></span>
-<h2 id="一-agent-的功能可以沿着横向和纵向两个方向看"><a class="markdownIt-Anchor" href="#一-agent-的功能可以沿着横向和纵向两个方向看"></a> 一、Agent 的功能，可以沿着横向和纵向两个方向看</h2>
-<h3 id="横向打通平台也打通人与人的工作"><a class="markdownIt-Anchor" href="#横向打通平台也打通人与人的工作"></a> 横向：打通平台，也打通人与人的工作</h3>
-<p>一个人的工作往往散落在很多平台里：在聊天软件里接到需求，在文档里查背景，在项目系统里跟踪任务，再到代码仓库或者业务系统里完成操作。平台各自都能用，平台之间的衔接却经常要靠人来做。</p>
-<p>所以我觉得，Agent 的一类重要价值，就是把这些链路串起来。它需要知道的不只是某个平台的操作方法，还包括上一步的结果如何成为下一步的输入，以及这件事做到什么程度才算完成。</p>
-<p>再往前想一步，工作链路里还有其他人。比如财务提供成本口径，业务负责人确认需求，设计师交付素材。从协作接口的角度看，<strong>其他人的工作，也可以被抽象成一个“平台”</strong>：我向对方提出请求，对方处理，再把结果交付回来。</p>
-<p>但这样一来，真正有意思的问题就出现了：这个“其他人平台”，到底应该怎样定义？</p>
-<p>我觉得至少需要说清楚：对方负责什么，需要我提供什么材料，有权决定什么，什么时候可能回复，以及什么样的回复才算完成。比如“找财务确认成本”，就远不如“请负责标准成本的同事，基于这份物料清单确认损耗口径，并说明适用范围”来得明确。</p>
-<p>这里抽象的是人的协作方式。人的时间、判断和意愿，都需要被保留在这个接口里。请求可以被拒绝，可以要求补充信息，也可能需要转给另一个人。Agent 如果只学会发消息，却不知道如何等待、追问和交接，这条链路仍然没有打通。</p>
-<p>研究里已经有相近的尝试。<a href="https://arxiv.org/abs/2602.15831">A2H：Agent-to-Human Protocol for AI Agent</a> 这篇预印本提出用 Human Card 描述和发现人，并约定 Agent 何时、为何、通过什么渠道联系人。这和上面的想法有所呼应，不过，具体业务中的职责、授权和交付标准，仍然需要另外定义。</p>
-<h3 id="纵向企业-项目和个人的要求如何共同生效"><a class="markdownIt-Anchor" href="#纵向企业-项目和个人的要求如何共同生效"></a> 纵向：企业、项目和个人的要求如何共同生效</h3>
-<p>横向解决“和谁、通过什么系统一起做事”，纵向则要解决“按照谁的要求做事”。</p>
-<p>企业有企业的规范，项目有项目的约定，个人也有自己的工作习惯。比如企业要求敏感数据不能外发，项目规定交付模板和审批流程，个人希望先看摘要、再看明细。Agent 执行一个任务时，这几层要求可能同时存在，也可能互相冲突。</p>
-<p>所以，纵向打通不能只理解为把几份规范一起塞进上下文。还需要明确：哪些是必须遵守的边界，哪些是可以调整的默认配置，谁有权修改，例外由谁批准，以及更新后如何让正在执行的任务获得新要求。</p>
-<p>我的倾向是：企业明确不可越过的边界，项目在边界内定义具体流程，个人再配置自己的工作方式。遇到冲突时，Agent 应该能够说明冲突来自哪里，并交给有权限的人处理。涉及访问权限的要求，还需要由实际系统执行。</p>
-<p><strong>横向是工作如何流转，纵向是要求如何生效。</strong> 这两个方向接起来，Agent 才有可能真正进入组织的工作过程。</p>
-<h2 id="二-personal-agent-会很重要因为记忆和-skill-应该掌握在自己手里"><a class="markdownIt-Anchor" href="#二-personal-agent-会很重要因为记忆和-skill-应该掌握在自己手里"></a> 二、Personal Agent 会很重要，因为记忆和 Skill 应该掌握在自己手里</h2>
-<p>我一直觉得，Personal Agent 会是一个非常重要的发展方向。</p>
-<p>现在使用一个个 Agent 工具或平台，往往意味着要不断把项目背景交给它们：这个项目为什么这样做，之前否定过什么方案，我习惯怎样表达，哪些步骤已经形成了固定方法。用得越久，积累得越多，换平台时也越难带走。</p>
-<p>这些东西里，项目记忆记录了我的工作经历，Skill 沉淀了我的工作方法。<strong>它们已经是个人资产的一部分。</strong></p>
-<p>至少对我自己来说，我更希望有一个本地的 Agent，让这些记忆和 Skill 在自己的电脑里形成闭环。我可以查看、修改、备份，也可以换一个模型或工具继续使用。我不希望换了平台，就要重新解释一遍自己，更不希望长期积累的方法只能在某个平台内部生效。</p>
-<p>这也是我对 Personal Agent 的期待：它能够长期替我维护这些资产，再根据需要连接不同的工具和服务。模型可以换，服务可以换，项目积累能够留下来。</p>
-<p><a href="https://www.letta.com/blog/context-repositories/">Letta 的 Context Repositories</a> 已经在尝试用 Git 管理记忆，并让 Letta Code 在本地文件系统中保留记忆副本。这说明把记忆做成可管理文件是一条具体的技术路径。不过，它包含服务端和同步机制，不能直接等同于我期待的纯本地闭环。</p>
-<p>我说的“本地”，主要是记忆和 Skill 的存储、维护与使用决定权在自己手里。调用云端模型时，仍然要决定哪些上下文会被发送出去；企业项目中的资料，也要遵守相应的归属和访问规则。</p>
-<p>我没有依据断言所有用户都会这样选择。但对长期处理多个项目、不断积累工作方法的人来说，我判断，能够自己掌握这些资产，会成为选择 Agent 时越来越重要的理由。</p>
-<h2 id="三-agent-的基本工程并不复杂但没有统一的实现答案"><a class="markdownIt-Anchor" href="#三-agent-的基本工程并不复杂但没有统一的实现答案"></a> 三、Agent 的基本工程并不复杂，但没有统一的实现答案</h2>
-<p>从基本结构看，Agent 没有那么神秘：理解目标，选择工具，执行操作，根据反馈决定下一步。做出这个循环，本身未必需要一个很庞大的工程。</p>
-<p><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 在《Building effective agents》</a> 中也提到，成功的实现经常采用简单、可组合的模式，并建议根据实际效果逐步增加复杂度。我比较认同这个出发点。</p>
-<p>但基本结构相似，不代表不同场景可以套用同一套实现。</p>
-<p>比如一个工作类 Agent，可能需要围绕文档、表格、业务系统和审批流程来组织任务。它关心数据口径、权限、交付物是否正确，以及遇到问题后能否追溯。</p>
-<p>一个视频类 Agent，则可能围绕脚本、分镜、素材、生成、剪辑和预览来组织任务。它需要处理画面与声音的一致性，也要支持用户反复调整某个镜头。它的任务状态、反馈方式和完成标准，都会和工作类 Agent 很不一样。</p>
-<p>两者可以共享模型调用、任务记录等基础能力，但工具设计、记忆内容和执行流程，需要围绕各自的场景来做。把视频生成简单换成一个工具，未必就能让工作类 Agent 自然变成好用的视频类 Agent。</p>
-<p>因此，我目前的判断是：<strong>Agent 的基本循环可以很简单，复杂度更多来自它要进入的具体工作。</strong> 稳定交付所需的权限、恢复、评估和交互，也会随场景变化。</p>
-<p>如果以后自己做一个长期使用的 Personal Agent，我会先让它做好几条真实的工作链路，逐步积累自己的记忆和 Skill。至于它最终长成什么样，应该由这些具体工作来决定。</p>
-]]></content>
-      <categories>
-        <category>Agent</category>
-      </categories>
-      <tags>
-        <tag>Agent</tag>
-        <tag>Personal Agent</tag>
-        <tag>人机协作</tag>
-      </tags>
   </entry>
   <entry>
     <title>AHP矩阵的数学原理</title>
@@ -12264,6 +12264,29 @@ x5 &amp; 1 &amp; 2 &amp; 1 &amp; 3 &amp; 3
       </categories>
   </entry>
   <entry>
+    <title>leetcode-1423</title>
+    <url>/posts/be0cd494/</url>
+    <content><![CDATA[<p>这个周的每日一题，做算法，要有想象力，要足够充分发掘已知条件。</p>
+<span id="more"></span>
+<h2 id="题目"><a class="markdownIt-Anchor" href="#题目"></a> 题目</h2>
+<p><a href="https://leetcode-cn.com/problems/maximum-points-you-can-obtain-from-cards/">https://leetcode-cn.com/problems/maximum-points-you-can-obtain-from-cards/</a></p>
+<h2 id="解法"><a class="markdownIt-Anchor" href="#解法"></a> 解法</h2>
+<h3 id="回溯-双指针"><a class="markdownIt-Anchor" href="#回溯-双指针"></a> 回溯 + 双指针</h3>
+<p>这道题目每次都只能从开头或者末尾拿一个，那么做决策的过程可以是为一个二叉树。</p>
+<p>我们分别用两个指针指向还未遍历的队头结尾，用作指向左子树和右子树的指针。</p>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="title function_">trackback</span> = (<span class="params">cardPoints, k, count, left, right, result</span>) =&gt; &#123;</span><br><span class="line">    <span class="keyword">if</span> (count === k) &#123;</span><br><span class="line">        <span class="keyword">return</span> result;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="keyword">const</span> leftresult = <span class="title function_">trackback</span>(cardPoints, k, count + <span class="number">1</span>, left + <span class="number">1</span>, right, result + cardPoints[left]);</span><br><span class="line">        <span class="keyword">const</span> rightresult = <span class="title function_">trackback</span>(cardPoints, k, count + <span class="number">1</span>, left, right - <span class="number">1</span>, result + cardPoints[right]);</span><br><span class="line">        <span class="keyword">return</span> <span class="title class_">Math</span>.<span class="title function_">max</span>(leftresult, rightresult);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> maxScore = <span class="keyword">function</span>(<span class="params">cardPoints, k</span>) &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="title function_">trackback</span>(cardPoints, k, <span class="number">0</span>, <span class="number">0</span>, cardPoints.<span class="property">length</span> - <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<h3 id="反向思考滑动窗口"><a class="markdownIt-Anchor" href="#反向思考滑动窗口"></a> 反向思考+滑动窗口</h3>
+<p>上面这种解法是常规解法，但是其实这个题目还有个已知条件我们没有好好利用。</p>
+<p>就是每次只能从头或者尾取值，那也就是说完成k个的取值后，剩下的是连续的。</p>
+<p>那么假设数组长度为n，则取完k个值后剩n-k个连续数组。</p>
+<p>我们只需要求出n-k的连续数组的最小值，就可以推出取值的最大值。</p>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> maxScore = <span class="keyword">function</span>(<span class="params">cardPoints, k</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> n = cardPoints.<span class="property">length</span>;</span><br><span class="line">    <span class="comment">// 滑动窗口大小为 n-k</span></span><br><span class="line">    <span class="keyword">const</span> windowSize = n - k;</span><br><span class="line">    <span class="comment">// 选前 n-k 个作为初始值</span></span><br><span class="line">    <span class="keyword">let</span> sum = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; windowSize; ++i) &#123;</span><br><span class="line">        sum += cardPoints[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">let</span> minSum = sum;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = windowSize; i &lt; n; ++i) &#123;</span><br><span class="line">        <span class="comment">// 滑动窗口每向右移动一格，增加从右侧进入窗口的元素值，并减少从左侧离开窗口的元素值</span></span><br><span class="line">        sum += cardPoints[i] - cardPoints[i - windowSize];</span><br><span class="line">        minSum = <span class="title class_">Math</span>.<span class="title function_">min</span>(minSum, sum);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">let</span> totalSum = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">        totalSum += cardPoints[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> totalSum - minSum;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>Algorithm</category>
+      </categories>
+  </entry>
+  <entry>
     <title>Leetcode 猜字谜</title>
     <url>/posts/3326c184/</url>
     <content><![CDATA[<p>昨天是元宵节，leetcode的每日一题也很应景出了一道猜字谜的题目。</p>
@@ -12301,29 +12324,6 @@ x5 &amp; 1 &amp; 2 &amp; 1 &amp; 3 &amp; 3
 <figure class="highlight js"><table><tr><td class="code"><pre><span class="line"><span class="keyword">for</span>(<span class="keyword">const</span> puzzle <span class="keyword">of</span> puzzles) &#123;</span><br><span class="line">    <span class="keyword">let</span> total = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">let</span> mask = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">let</span> i = <span class="number">1</span>; i &lt; <span class="number">7</span>; i++) &#123; <span class="comment">//注意，这里从第二位开始，因为第一位是必须有的</span></span><br><span class="line">        mask |= (<span class="number">1</span> &lt;&lt; (puzzle[i].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()));</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">let</span> subset = mask;</span><br><span class="line">    <span class="keyword">while</span>(subset) &#123;</span><br><span class="line">        <span class="comment">// 后6位的子集，然后补上第一位</span></span><br><span class="line">        <span class="keyword">let</span> s = subset | (<span class="number">1</span> &lt;&lt; (puzzle[<span class="number">0</span>].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()));</span><br><span class="line">        <span class="keyword">if</span> (freq.<span class="title function_">has</span>(s)) &#123;</span><br><span class="line">            total += freq.<span class="title function_">get</span>(s);</span><br><span class="line">        &#125;</span><br><span class="line">        subset = (subset - <span class="number">1</span>) &amp; mask;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">//上面的循环会漏掉后六位的空集</span></span><br><span class="line">    <span class="keyword">if</span> (freq.<span class="title function_">has</span>(<span class="number">1</span> &lt;&lt; (puzzle[<span class="number">0</span>].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()))) &#123;</span><br><span class="line">        total += freq.<span class="title function_">get</span>(<span class="number">1</span> &lt;&lt; (puzzle[<span class="number">0</span>].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()));</span><br><span class="line">    &#125;</span><br><span class="line">    ans.<span class="title function_">push</span>(total);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h3 id="完整代码"><a class="markdownIt-Anchor" href="#完整代码"></a> 完整代码</h3>
 <figure class="highlight js"><table><tr><td class="code"><pre><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment"> * <span class="doctag">@param</span> &#123;<span class="type">string[]</span>&#125; <span class="variable">words</span></span></span><br><span class="line"><span class="comment"> * <span class="doctag">@param</span> &#123;<span class="type">string[]</span>&#125; <span class="variable">puzzles</span></span></span><br><span class="line"><span class="comment"> * <span class="doctag">@return</span> &#123;<span class="type">number[]</span>&#125;</span></span><br><span class="line"><span class="comment"> */</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">CountOne</span>(<span class="params">n</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> str = n.<span class="title function_">toString</span>(<span class="number">2</span>);</span><br><span class="line">    <span class="keyword">let</span> count = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">const</span> ch <span class="keyword">of</span> str) &#123;</span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">parseInt</span>(ch) === <span class="number">1</span>) &#123;</span><br><span class="line">            count++;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> count;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> findNumOfValidWords = <span class="keyword">function</span>(<span class="params">words, puzzles</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> freq = <span class="keyword">new</span> <span class="title class_">Map</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">const</span> word <span class="keyword">of</span> words) &#123;</span><br><span class="line">        <span class="keyword">let</span> mask = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span>(<span class="keyword">const</span> ch <span class="keyword">of</span> word) &#123;</span><br><span class="line">            mask |= (<span class="number">1</span> &lt;&lt; (ch.<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()));</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (<span class="title class_">CountOne</span>(mask) &lt;= <span class="number">7</span>) &#123;</span><br><span class="line">            freq.<span class="title function_">set</span>(mask, (freq.<span class="title function_">get</span>(mask) || <span class="number">0</span>) + <span class="number">1</span>);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">const</span> ans = [];</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">const</span> puzzle <span class="keyword">of</span> puzzles) &#123;</span><br><span class="line">        <span class="keyword">let</span> total = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">let</span> mask = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span>(<span class="keyword">let</span> i = <span class="number">1</span>; i &lt; <span class="number">7</span>; i++) &#123;</span><br><span class="line">            mask |= (<span class="number">1</span> &lt;&lt; (puzzle[i].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()));</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">let</span> subset = mask;</span><br><span class="line">        <span class="keyword">while</span>(subset) &#123;</span><br><span class="line">            <span class="keyword">let</span> s = subset | (<span class="number">1</span> &lt;&lt; (puzzle[<span class="number">0</span>].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()));</span><br><span class="line">            <span class="keyword">if</span> (freq.<span class="title function_">has</span>(s)) &#123;</span><br><span class="line">                total += freq.<span class="title function_">get</span>(s);</span><br><span class="line">            &#125;</span><br><span class="line">            subset = (subset - <span class="number">1</span>) &amp; mask;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (freq.<span class="title function_">has</span>(<span class="number">1</span> &lt;&lt; (puzzle[<span class="number">0</span>].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()))) &#123;</span><br><span class="line">            total += freq.<span class="title function_">get</span>(<span class="number">1</span> &lt;&lt; (puzzle[<span class="number">0</span>].<span class="title function_">charCodeAt</span>() - <span class="string">&#x27;a&#x27;</span>.<span class="title function_">charCodeAt</span>()));</span><br><span class="line">        &#125;</span><br><span class="line">        ans.<span class="title function_">push</span>(total);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> ans;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-]]></content>
-      <categories>
-        <category>Algorithm</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>leetcode-1423</title>
-    <url>/posts/be0cd494/</url>
-    <content><![CDATA[<p>这个周的每日一题，做算法，要有想象力，要足够充分发掘已知条件。</p>
-<span id="more"></span>
-<h2 id="题目"><a class="markdownIt-Anchor" href="#题目"></a> 题目</h2>
-<p><a href="https://leetcode-cn.com/problems/maximum-points-you-can-obtain-from-cards/">https://leetcode-cn.com/problems/maximum-points-you-can-obtain-from-cards/</a></p>
-<h2 id="解法"><a class="markdownIt-Anchor" href="#解法"></a> 解法</h2>
-<h3 id="回溯-双指针"><a class="markdownIt-Anchor" href="#回溯-双指针"></a> 回溯 + 双指针</h3>
-<p>这道题目每次都只能从开头或者末尾拿一个，那么做决策的过程可以是为一个二叉树。</p>
-<p>我们分别用两个指针指向还未遍历的队头结尾，用作指向左子树和右子树的指针。</p>
-<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="title function_">trackback</span> = (<span class="params">cardPoints, k, count, left, right, result</span>) =&gt; &#123;</span><br><span class="line">    <span class="keyword">if</span> (count === k) &#123;</span><br><span class="line">        <span class="keyword">return</span> result;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="keyword">const</span> leftresult = <span class="title function_">trackback</span>(cardPoints, k, count + <span class="number">1</span>, left + <span class="number">1</span>, right, result + cardPoints[left]);</span><br><span class="line">        <span class="keyword">const</span> rightresult = <span class="title function_">trackback</span>(cardPoints, k, count + <span class="number">1</span>, left, right - <span class="number">1</span>, result + cardPoints[right]);</span><br><span class="line">        <span class="keyword">return</span> <span class="title class_">Math</span>.<span class="title function_">max</span>(leftresult, rightresult);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> maxScore = <span class="keyword">function</span>(<span class="params">cardPoints, k</span>) &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="title function_">trackback</span>(cardPoints, k, <span class="number">0</span>, <span class="number">0</span>, cardPoints.<span class="property">length</span> - <span class="number">1</span>, <span class="number">0</span>);</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-<h3 id="反向思考滑动窗口"><a class="markdownIt-Anchor" href="#反向思考滑动窗口"></a> 反向思考+滑动窗口</h3>
-<p>上面这种解法是常规解法，但是其实这个题目还有个已知条件我们没有好好利用。</p>
-<p>就是每次只能从头或者尾取值，那也就是说完成k个的取值后，剩下的是连续的。</p>
-<p>那么假设数组长度为n，则取完k个值后剩n-k个连续数组。</p>
-<p>我们只需要求出n-k的连续数组的最小值，就可以推出取值的最大值。</p>
-<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> maxScore = <span class="keyword">function</span>(<span class="params">cardPoints, k</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> n = cardPoints.<span class="property">length</span>;</span><br><span class="line">    <span class="comment">// 滑动窗口大小为 n-k</span></span><br><span class="line">    <span class="keyword">const</span> windowSize = n - k;</span><br><span class="line">    <span class="comment">// 选前 n-k 个作为初始值</span></span><br><span class="line">    <span class="keyword">let</span> sum = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; windowSize; ++i) &#123;</span><br><span class="line">        sum += cardPoints[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">let</span> minSum = sum;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = windowSize; i &lt; n; ++i) &#123;</span><br><span class="line">        <span class="comment">// 滑动窗口每向右移动一格，增加从右侧进入窗口的元素值，并减少从左侧离开窗口的元素值</span></span><br><span class="line">        sum += cardPoints[i] - cardPoints[i - windowSize];</span><br><span class="line">        minSum = <span class="title class_">Math</span>.<span class="title function_">min</span>(minSum, sum);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">let</span> totalSum = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">        totalSum += cardPoints[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> totalSum - minSum;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
 ]]></content>
       <categories>
         <category>Algorithm</category>
@@ -46379,6 +46379,671 @@ static 是一个方便但邪恶的东西。所以，要限制它的使用。除�
       <categories>
         <category>Sundry</category>
       </categories>
+  </entry>
+  <entry>
+    <title>Agent Engineering 系统学习笔记：从 LLM API 到 Agent Harness</title>
+    <url>/posts/a6e61217/</url>
+    <content><![CDATA[<p>一次模型请求如何变成一次可验证的任务执行？这份笔记从手写一个 LLM 客户端开始，逐步把流式输出、上下文预算、工具调用、任务状态和验证接进同一套 Agent Runtime。随着组件逐个加入，可以顺着一次请求看清模型如何生成结果、应用如何执行动作，以及系统依据什么确认任务完成。</p>
+<span id="more"></span>
+<blockquote>
+<p>2026-12-17｜课程 1–14 完整复习版。按学习顺序组织，包含课堂原理、实践步骤、追问与工程边界。第 15 课综合 Coding Agent 尚未讲授；Function Calling 专题此前跳过逐课讲解，作为补充阅读。代码均为重新整理的通用教学示例，不是实际仓库源码，也不代表闭源产品内部实现。</p>
+</blockquote>
+<h2 id="导航与学习主线"><a class="markdownIt-Anchor" href="#导航与学习主线"></a> 导航与学习主线</h2>
+<p>读这份笔记时，可以先分清三个执行层次。模型前向计算给出下一 Token 的预测，Generation Loop 反复选取 Token，Agent Loop 则用模型的输出决定下一步行动，并把环境反馈带入下一次决策。前八课沿着一次模型请求展开，后六课沿着一次任务执行展开。</p>
+<ul>
+<li>第一阶段：1 LLM API；2 Messages / Role；3 Chat Template；4 Context Window / KV Cache；5 Streaming / SSE；6 Structured Output；7 Token / Usage / Cost；8 Unified LLM Client。</li>
+<li>补充专题：Function Calling / Tool Calling。</li>
+<li>第二阶段：9 Agent Loop；10 Context Builder；11 ReAct / Reasoning / Thinking；12 Planning / Replanning；13 State / FSM / Checkpoint / Idempotency / Harness；14 终止与验证。</li>
+<li>后续：15 综合 Coding Agent（待学习）；RAG、Memory、MCP、Skills、多 Agent、生产 Evals 等独立专题尚未系统讲授。</li>
+</ul>
+<p><img src="https://pic1.imgdb.cn/i/035GIIZqW1kZlK7WT9puqC.png" alt="Agent 整体架构图，展示模型、运行时、工具与外部环境之间的数据流" /></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line"> A[用户目标] --&gt; B[Agent Runtime / Harness]</span><br><span class="line"> B --&gt; C[Context Builder]</span><br><span class="line"> C --&gt; D[LLM API]</span><br><span class="line"> D --&gt; E[Inference Engine / Generation Loop]</span><br><span class="line"> E --&gt; F[Transformer Forward]</span><br><span class="line"> F --&gt; E</span><br><span class="line"> E --&gt; D</span><br><span class="line"> D --&gt; G[Action Validation / Executor]</span><br><span class="line"> G --&gt; H[Environment / Observation]</span><br><span class="line"> H --&gt; I[State / History / Checkpoint]</span><br><span class="line"> I --&gt; B</span><br><span class="line"> B --&gt; J[Verifier / Final Result]</span><br></pre></td></tr></table></figure>
+<h3 id="贯穿案例修复计算器里的加法错误"><a class="markdownIt-Anchor" href="#贯穿案例修复计算器里的加法错误"></a> 贯穿案例：修复计算器里的加法错误</h3>
+<p>任务是让 <code>calculator.py</code> 的 <code>add(a, b)</code> 返回两数之和。假设项目已有一组测试，用户允许修改这个函数及其对应的测试。验收时检查三个条件：目标函数实现正确、相关测试在当前版本通过、变更范围符合授权。下面的文件版本、工具调用和测试输出都是用于串起课程概念的模拟记录。</p>
+<p>第一阶段先把一次模型请求拆开看。到了第 9 课，再用同一个任务观察读取、编辑、测试和验收如何组成多轮执行。</p>
+<h2 id="第一阶段llm-接口与推理基础"><a class="markdownIt-Anchor" href="#第一阶段llm-接口与推理基础"></a> 第一阶段：LLM 接口与推理基础</h2>
+<h3 id="第-1-课llm-api-与客户端"><a class="markdownIt-Anchor" href="#第-1-课llm-api-与客户端"></a> 第 1 课：LLM API 与客户端</h3>
+<h4 id="做了什么"><a class="markdownIt-Anchor" href="#做了什么"></a> 做了什么</h4>
+<p>从 HTTP 请求开始理解模型服务，手写最小 Python 客户端，区分模型计算与应用编排。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>根据输入计算下一 Token 的 logits</td>
+</tr>
+<tr>
+<td>Inference Engine</td>
+<td>加载模型、调度请求、执行 forward、管理缓存和生成</td>
+</tr>
+<tr>
+<td>API</td>
+<td>定义请求响应协议</td>
+</tr>
+<tr>
+<td>SDK</td>
+<td>封装网络请求及数据结构，可选</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>组织目标、模型调用、工具、状态和反馈</td>
+</tr>
+</tbody>
+</table>
+<p>典型 Chat Completions 风格请求为 <code>POST /v1/chat/completions</code>，HTTP Header 包含 <code>Authorization: Bearer ...</code> 和 <code>Content-Type: application/json</code>。密钥用于服务认证，不属于模型 Prompt。<code>temperature</code> 等是生成配置，不是普通文本输入。响应通常包含 <code>choices</code>、<code>message</code>、<code>finish_reason</code>、<code>usage</code>、请求 ID；HTTP 200 不保证任务成功。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> json</span><br><span class="line"><span class="keyword">from</span> urllib.request <span class="keyword">import</span> Request, urlopen</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">LLMClient</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, base_url, api_key, model, timeout=<span class="number">60</span></span>):</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">base_url</span> = base_url.<span class="title function_ invoke__">rstrip</span>(<span class="string">&#x27;/&#x27;</span>)</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">api_key</span> = api_key</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">model</span> = model</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">timeout</span> = timeout</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">chat</span>(<span class="params">self, messages, **options</span>):</span><br><span class="line">        payload = &#123;<span class="string">&#x27;model&#x27;</span>: <span class="variable language_">self</span>.<span class="property">model</span>, <span class="string">&#x27;messages&#x27;</span>: messages, **options&#125;</span><br><span class="line">        req = Request(<span class="variable language_">self</span>.<span class="property">base_url</span> + <span class="string">&#x27;/chat/completions&#x27;</span>,</span><br><span class="line">                      data=json.<span class="title function_ invoke__">dumps</span>(payload).<span class="title function_ invoke__">encode</span>(<span class="string">&#x27;utf-8&#x27;</span>),</span><br><span class="line">                      headers=&#123;<span class="string">&#x27;Authorization&#x27;</span>: <span class="string">&#x27;Bearer &#x27;</span> + <span class="variable language_">self</span>.<span class="property">api_key</span>,</span><br><span class="line">                               <span class="string">&#x27;Content-Type&#x27;</span>: <span class="string">&#x27;application/json&#x27;</span>&#125;, method=<span class="string">&#x27;POST&#x27;</span>)</span><br><span class="line">        <span class="keyword">with</span> urlopen(req, timeout=<span class="variable language_">self</span>.<span class="property">timeout</span>) <span class="keyword">as</span> response:</span><br><span class="line">            <span class="keyword">return</span> json.<span class="title function_ invoke__">load</span>(response)</span><br></pre></td></tr></table></figure>
+<p>实践：从环境变量 <code>LLM_BASE_URL</code>、<code>LLM_API_KEY</code>、<code>LLM_MODEL</code> 初始化，发送 user 消息，检查原始 JSON。生产需区分认证失败、限流、超时、服务异常、响应格式错误，不盲目重试。</p>
+<h4 id="数据流与张量课堂追问为什么形状这样变化"><a class="markdownIt-Anchor" href="#数据流与张量课堂追问为什么形状这样变化"></a> 数据流与张量（课堂追问：为什么形状这样变化？）</h4>
+<p>假设 B=1、T=11、d_model=4096、V=50000（教学数字）。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>形状</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token IDs</td>
+<td>[1,11]</td>
+<td>每位置一个词表索引</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>[1,11,4096]</td>
+<td>查表得到每位置隐藏向量</td>
+</tr>
+<tr>
+<td>Transformer 输出</td>
+<td>[1,11,4096]</td>
+<td>保留位置数和隐藏维度</td>
+</tr>
+<tr>
+<td>LM Head</td>
+<td>[1,11,50000]</td>
+<td>每位置投影至词表，W 为 [4096,50000]（按右乘约定）</td>
+</tr>
+<tr>
+<td>最后位置 logits</td>
+<td>[1,50000]</td>
+<td>自回归下一 Token 使用最后位置预测</td>
+</tr>
+<tr>
+<td>采样结果</td>
+<td>[1,1]</td>
+<td>每序列选择一个 Token ID</td>
+</tr>
+</tbody>
+</table>
+<p>训练通常对多个位置计算 next-token loss；推理可只计算所需位置的 logits，具体实现不一定物化整个张量。</p>
+<h4 id="generation-loop-与停止机制后续追问归入此处"><a class="markdownIt-Anchor" href="#generation-loop-与停止机制后续追问归入此处"></a> Generation Loop 与停止机制（后续追问归入此处）</h4>
+<p>自回归分解：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>N</mi></mrow></msub><mi mathvariant="normal">∣</mi><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>∏</mo><mi>t</mi></msub><mi>P</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>t</mi></msub><mi mathvariant="normal">∣</mi><mi>C</mi><mo separator="true">,</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(y_{1:N}|C)=\prod_t P(y_t|C,y_{&lt;t})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.32833099999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mrel mtight">:</span><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.0497100000000001em;vertical-align:-0.29971000000000003em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:-0.0000050000000000050004em;">∏</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1308459999999999em;"><span style="top:-2.40029em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.29971000000000003em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.17737em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。一次 forward 不会自动生成完整回答，生成控制程序不断选择 Token 并追加。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 教学伪代码，batch=1</span></span><br><span class="line"><span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(max_new_tokens):</span><br><span class="line">    logits = model(input_ids)</span><br><span class="line">    token = sample(logits[:, -<span class="number">1</span>, :])</span><br><span class="line">    input_ids = append(input_ids, token)</span><br><span class="line">    <span class="keyword">if</span> token.<span class="title function_ invoke__">item</span>() <span class="keyword">in</span> eos_token_ids:</span><br><span class="line">        <span class="keyword">break</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>模型学习何时预测 EOS/EOT；推理引擎或本地 generate 程序检测结束 ID 并退出循环。Transformer 没有自动停止矩阵计算的层。</li>
+<li>忽略 EOS 后仍可继续预测，可能续写下一角色，但不保证具体结果。</li>
+<li>Stop sequence 可是多个普通 Token；最大输出、上下文限制、取消也可停止生成。</li>
+<li>Attention softmax 沿 key 位置归一化；输出 softmax 沿词表归一化。LM Head 通常返回 logits，greedy argmax 不必显式 softmax。Temperature 调整 logits，top-k 保留 k 个候选，top-p 保留达到累计概率阈值的候选，最后仍需采样一个 Token。</li>
+<li>Model Forward 负责预测，Generation Loop 负责生成，Agent Loop 负责任务交互。现代 speculative decoding 可能一次验证多个 Token。</li>
+</ul>
+<h4 id="调试时先区分三类结果"><a class="markdownIt-Anchor" href="#调试时先区分三类结果"></a> 调试时先区分三类结果</h4>
+<ul>
+<li><strong>传输结果</strong>记录请求是否拿到了完整响应。连接超时、认证失败和 HTTP 错误都在这一层处理。</li>
+<li><strong>模型响应</strong>记录本次生成的内容与结束原因。成功收到 JSON 后，还要检查响应中是否包含客户端期待的消息、工具调用或用量字段。</li>
+<li><strong>任务结果</strong>记录用户的目标是否达成。模型回答“我已经修好加法”之后，应用还需要查验代码和测试。</li>
+</ul>
+<p>一次调用可以关联内部的 <code>attempt_id</code> 和服务端返回的请求 ID。假如第一次请求超时、第二次成功，它们仍是两个独立的调用尝试。这样排查时能分清哪次真正返回了内容，计量时也有地方记录第一次仍待确认的消耗。</p>
+<h3 id="第-2-课messages-role-与多轮对话"><a class="markdownIt-Anchor" href="#第-2-课messages-role-与多轮对话"></a> 第 2 课：Messages、Role 与多轮对话</h3>
+<h4 id="做了什么-2"><a class="markdownIt-Anchor" href="#做了什么-2"></a> 做了什么</h4>
+<p>将单轮 HTTP 客户端扩展为多轮 Conversation，理解角色、历史、上下文和状态。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message</td>
+<td>单个结构化交互记录，可含 role、content、tool_calls、关联 ID</td>
+</tr>
+<tr>
+<td>Messages</td>
+<td>有序消息集合</td>
+</tr>
+<tr>
+<td>Conversation</td>
+<td>多轮交互逻辑整体，可能关联事件与元数据</td>
+</tr>
+<tr>
+<td>History</td>
+<td>持久交互记录</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>本次模型实际获得的信息</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>可保存、检索和复用的信息</td>
+</tr>
+<tr>
+<td>State</td>
+<td>当前任务执行状态</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>模型推理激活缓存</td>
+</tr>
+</tbody>
+</table>
+<p>常见 role：system、developer、user、assistant、tool；具体接口支持不同。用户文本中伪造 system 标记不会改变外层 role。角色优先级不是 Attention 权重，也不是标准 causal mask 的特殊规则；依赖训练、模板和外部约束。工具结果是数据，不自动获得指令权限。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> copy <span class="keyword">import</span> deepcopy</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Conversation</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, system_prompt</span>):</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">system_prompt</span> = system_prompt</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">history</span> = []</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">add_user</span>(<span class="params">self, text</span>):</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">history</span>.<span class="title function_ invoke__">append</span>(&#123;<span class="string">&#x27;role&#x27;</span>:<span class="string">&#x27;user&#x27;</span>,<span class="string">&#x27;content&#x27;</span>:text&#125;)</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">add_assistant</span>(<span class="params">self, text</span>):</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">history</span>.<span class="title function_ invoke__">append</span>(&#123;<span class="string">&#x27;role&#x27;</span>:<span class="string">&#x27;assistant&#x27;</span>,<span class="string">&#x27;content&#x27;</span>:text&#125;)</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">build_messages</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> [&#123;<span class="string">&#x27;role&#x27;</span>:<span class="string">&#x27;system&#x27;</span>,<span class="string">&#x27;content&#x27;</span>:<span class="variable language_">self</span>.<span class="property">system_prompt</span>&#125;] + deepcopy(<span class="variable language_">self</span>.<span class="property">history</span>)</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">clear</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">history</span>.<span class="title function_ invoke__">clear</span>()</span><br></pre></td></tr></table></figure>
+<p>实践：输入用户消息→构建请求→调用模型→追加完整回答；支持 /clear 和 /exit；失败时不要把不完整输出当正常历史。</p>
+<h4 id="课堂追问message-conversation-context-是否同一个-list"><a class="markdownIt-Anchor" href="#课堂追问message-conversation-context-是否同一个-list"></a> 课堂追问：Message、Conversation、Context 是否同一个 list？</h4>
+<p>不是。无状态接口通常重传选定历史，有状态接口可能通过会话 ID 关联服务端历史。Context 可包含指令、历史、RAG、Memory、Tools、State 等，也可省略旧消息。工具定义可独立于 messages 字段。一个 Conversation 可对应多个 Model Call，每次 Context 不同。界面仍显示原始历史不代表模型仍看到原文。不存在所有 Agent 必须维护独立 context list 的规则；具体 Codex 实现需要对应版本公开源码或文档证据，本课程不作确定断言。</p>
+<h4 id="一条交互的三种视图"><a class="markdownIt-Anchor" href="#一条交互的三种视图"></a> 一条交互的三种视图</h4>
+<p>假设第一轮工具读取到了 <code>return a - b</code>。完整历史保存用户目标、模型发出的读取请求和工具返回的片段。任务状态可以只记录“已定位加法错误，尚未修改”以及文件版本。本轮 Context 则按下一步所需选择目标、相关工具定义、读取结果和授权范围。</p>
+<p>如果下一轮需要复查这份工具证据，选入历史时应同时保留读取调用和对应结果。否则即使正文还在，模型也可能缺少结果来自哪个工具、对应哪次动作的信息。</p>
+<h3 id="第-3-课chat-template-与控制-token"><a class="markdownIt-Anchor" href="#第-3-课chat-template-与控制-token"></a> 第 3 课：Chat Template 与控制 Token</h3>
+<h4 id="做了什么-3"><a class="markdownIt-Anchor" href="#做了什么-3"></a> 做了什么</h4>
+<p>使用 Hugging Face tokenizer 查看消息序列化、特殊 Token 和 generation prompt。</p>
+<p>Chat Template 是模型特定的序列化规则，通常用 Jinja 实现，不是可训练层。ChatML 风格示意：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">&lt;|im_start|&gt;user</span><br><span class="line">Hello&lt;|im_end|&gt;</span><br><span class="line">&lt;|im_start|&gt;assistant</span><br></pre></td></tr></table></figure>
+<p>Qwen2.5 常见 ID：endoftext=151643、im_start=151644、im_end=151645，以实际 tokenizer 配置为准。Llama 3 Instruct 使用不同角色 header 和 eot 标记。Base 与 Instruct 可共享架构但权重和训练目标不同。SFT assistant-only loss mask 控制哪些目标计入损失；causal mask 控制可见位置；padding mask 排除填充。用户位置不直接计损失仍可影响梯度。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> transformers <span class="keyword">import</span> AutoTokenizer</span><br><span class="line">tok = AutoTokenizer.<span class="title function_ invoke__">from_pretrained</span>(<span class="string">&#x27;Qwen/Qwen2.5-0.5B-Instruct&#x27;</span>)</span><br><span class="line">messages = [&#123;<span class="string">&#x27;role&#x27;</span>:<span class="string">&#x27;user&#x27;</span>,<span class="string">&#x27;content&#x27;</span>:<span class="string">&#x27;Hello&#x27;</span>&#125;]</span><br><span class="line">text = tok.<span class="title function_ invoke__">apply_chat_template</span>(messages, tokenize=<span class="literal">False</span>, add_generation_prompt=<span class="literal">True</span>)</span><br><span class="line">ids = tok.<span class="title function_ invoke__">encode</span>(text, add_special_tokens=<span class="literal">False</span>)</span><br><span class="line"><span class="built_in">print</span>(text, ids, tok.<span class="title function_ invoke__">convert_ids_to_tokens</span>(ids))</span><br></pre></td></tr></table></figure>
+<h4 id="追问不是每次都继续生成吗为什么需要-add_generation_prompt"><a class="markdownIt-Anchor" href="#追问不是每次都继续生成吗为什么需要-add_generation_prompt"></a> 追问：不是每次都继续生成吗，为什么需要 add_generation_prompt？</h4>
+<p>它不启动新算法，而是预填助手起始标记 A。设 C 为已结束用户消息，Y 为回答，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>Y</mi><mi mathvariant="normal">∣</mi><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>C</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mi mathvariant="normal">∣</mi><mi>C</mi><mo separator="true">,</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A,Y|C)=P(A|C)P(Y|C,A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span>。预填 A 后直接生成 Y，减少角色边界的不确定性；不预填时模型可能自行生成 A，也可能续写其他角色。<code>continue_final_message=True</code> 用于续写最后消息，与添加新助手起始标记不同，两者通常不能同时使用。每次外层模型请求可渲染一次模板，内层逐 Token 生成不会反复添加角色前缀。远程聊天 API 通常自行模板化，不要重复套模板。</p>
+<h4 id="把模板行为做成可检查的输入"><a class="markdownIt-Anchor" href="#把模板行为做成可检查的输入"></a> 把模板行为做成可检查的输入</h4>
+<p>用同一份 <code>messages</code> 分别渲染开启和关闭 <code>add_generation_prompt</code> 的结果。记录渲染文本末尾、最后几个 Token ID，以及是否出现助手起始标记。再追加一条内容未完成的 assistant 消息，单独观察续写模式保留了哪些末尾控制标记。对一个具体 tokenizer，这个对照可以直接说明两种请求的生成起点。</p>
+<p>本地排查顺序可以是先看结构化角色，再看渲染文本，最后看 Token 序列。聊天 API 如果代为渲染，排查记录应注明本地结果对应哪一份 tokenizer 配置。</p>
+<h3 id="第-4-课context-window-kv-cache-与推理优化"><a class="markdownIt-Anchor" href="#第-4-课context-window-kv-cache-与推理优化"></a> 第 4 课：Context Window、KV Cache 与推理优化</h3>
+<h4 id="做了什么-4"><a class="markdownIt-Anchor" href="#做了什么-4"></a> 做了什么</h4>
+<p>实现 Token Counter 和 Context Manager，理解上下文容量、缓存、长序列计算和历史裁剪。</p>
+<p>典型共享窗口：输入+生成≤C，同时考虑服务独立输入/输出限制。128K=131072，预留16384输出、1024安全余量，输入预算113664。工具、模板、多模态等开销也要计入。缓存命中的输入仍占逻辑窗口。</p>
+<p>标准全局注意力 score [B,H,T,T]，计算量 O(T²d)。窗口受位置机制、训练、显存、计算量、服务配置等影响，不是历史数据库。</p>
+<h4 id="kv-cache-原理与追问"><a class="markdownIt-Anchor" href="#kv-cache-原理与追问"></a> KV Cache 原理与追问</h4>
+<p>每层 K/V 由投影产生。因果注意力下，追加新位置不会改变旧位置的可见范围；旧 Query 对未来 Key 的分数被 mask 为负无穷，softmax 权重为零，因此旧隐藏状态和各层 K/V 可复用（固定模型、前缀、位置等条件下）。新 Q 查询全部历史和当前 K/V，历史 Q 无需缓存。双向注意力不具备同样的前缀不变性。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 简化生成循环，真实模型缓存接口因实现而异</span></span><br><span class="line">past_kv = <span class="literal">None</span></span><br><span class="line">current_input = input_ids</span><br><span class="line"><span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(max_new_tokens):</span><br><span class="line">    logits, past_kv = model(current_input, past_kv=past_kv)</span><br><span class="line">    token = sample(logits[:, -<span class="number">1</span>, :])</span><br><span class="line">    generated.<span class="title function_ invoke__">append</span>(token)</span><br><span class="line">    current_input = token</span><br><span class="line">    <span class="keyword">if</span> token.<span class="title function_ invoke__">item</span>() <span class="keyword">in</span> eos_token_ids:</span><br><span class="line">        <span class="keyword">break</span></span><br></pre></td></tr></table></figure>
+<p>第一次 Prefill 处理完整输入，后续 Decode 处理新增位置。TTFT 为首 Token 延迟，TPOT 为每输出 Token 时间。模型计算 K/V，推理引擎管理显存分配、索引、生命周期、调度、回收和共享；本地模型类也可持有缓存，不必独立部署引擎。KV Cache 不是权重或长期记忆。</p>
+<p>缓存字节数（全量、无压缩）：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>B</mi><mi>L</mi><mi>T</mi><msub><mi>H</mi><mrow><mi>k</mi><mi>v</mi></mrow></msub><msub><mi>d</mi><mi>h</mi></msub><mi>s</mi></mrow><annotation encoding="application/x-tex">2BLTH_{kv}d_hs</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.84444em;vertical-align:-0.15em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.08125em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">s</span></span></span></span>。B=1、L=32、T=32768、Hkv=8、dh=128、BF16=2 bytes，结果 4 GiB。</p>
+<h4 id="mha-gqa-mqa"><a class="markdownIt-Anchor" href="#mha-gqa-mqa"></a> MHA、GQA、MQA</h4>
+<p>MHA: Hq=Hkv；GQA: 多个 Q head 共享 KV head；MQA: Hkv=1。例 d=512,Hq=8,Hkv=2,dh=64：Wq/Wo [512,512]，Wk/Wv [512,128]；Q [B,8,T,64]，K/V [B,2,T,64]，score [B,8,T,T]。第 i 个 Q head 对应 KV head floor(i/4)。缓存保留未扩展 KV。GQA 降低 KV 投影、存储和读写，不按相同比例减少所有 attention FLOPs。</p>
+<h4 id="prefix-cache-pagedattention-压缩"><a class="markdownIt-Anchor" href="#prefix-cache-pagedattention-压缩"></a> Prefix Cache、PagedAttention、压缩</h4>
+<ul>
+<li>请求内缓存逻辑隔离，物理显存池可共享。PagedAttention 用 block table 映射逻辑序列与物理块。</li>
+<li>跨请求前缀复用需要相同有效 Token 前缀、模型及相关配置，缓存驻留且隔离政策允许；跨用户并非必然可共享，需考虑侧信道和 cache salt。相同后缀不足以复用。</li>
+<li>重建 Python list 不必然破坏缓存；改变有效前缀才关键。历史压缩从首个不同 Token 起通常需重新计算，旧缓存不一定立即删除。</li>
+<li>例 100K=5K固定+75K旧历史+15K近期+5K当前，旧历史压为5K后总30K，稳定5K可能命中，剩余25K重新计算；之后可降低成本。避免每轮重写摘要。</li>
+</ul>
+<h4 id="flashattention"><a class="markdownIt-Anchor" href="#flashattention"></a> FlashAttention</h4>
+<p>IO-aware 精确注意力算法，分块加载 Q/K/V 到片上存储，在线 softmax，避免完整 T×T score/probability 写入 HBM；不改变标准全局注意力平方计算阶数。例 [1,32,32768,32768] BF16 单个矩阵64 GiB。在线维护最大值 m、归一化和 l、输出累积 u：新块 m’=max(m,max(s))，l’=exp(m-m’)l+sum(exp(s-m’))，u’=exp(m-m’)u+sum(exp(s-m’)v)，输出 u/l。浮点舍入可不同。与 GQA、KV Cache、PagedAttention 可组合。</p>
+<h4 id="context-manager-实践"><a class="markdownIt-Anchor" href="#context-manager-实践"></a> Context Manager 实践</h4>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">build_context</span>(<span class="params">system, groups, current_user, count, budget</span>):</span><br><span class="line">    base = [system, current_user]</span><br><span class="line">    <span class="keyword">if</span> count(base) &gt; budget:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Mandatory context exceeds budget&#x27;</span>)</span><br><span class="line">    selected = []</span><br><span class="line">    <span class="keyword">for</span> group <span class="keyword">in</span> <span class="built_in">reversed</span>(groups):</span><br><span class="line">        candidate = [system] + group + selected + [current_user]</span><br><span class="line">        <span class="keyword">if</span> count(candidate) &gt; budget:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line">        selected = group + selected</span><br><span class="line">    <span class="keyword">return</span> [system] + selected + [current_user]</span><br></pre></td></tr></table></figure>
+<p>按完整轮次/工具调用结果组选择，保留当前任务与必要指令，不删除完整历史。远程 tokenizer、隐藏模板可能使本地计数不准确。教学预算4096−512−256=3328。长上下文不保证模型有效利用全部信息（Lost in the Middle）。</p>
+<h4 id="为下一轮保留实际可用的上下文空间"><a class="markdownIt-Anchor" href="#为下一轮保留实际可用的上下文空间"></a> 为下一轮保留实际可用的上下文空间</h4>
+<p>以教学预算 <code>4096 − 512 − 256 = 3328</code> 为例，假设指令、工具定义和当前目标合计占 640 Token，近期完整工具组占 960 Token。本轮还可选择最多 1728 Token 的旧历史或检索材料。如果一段旧日志独占 2200 Token，可以只选入相关失败行和原日志引用，再对组装后的请求重新计数。</p>
+<p>同一段日志还会影响两项独立指标。它占用多少逻辑窗口，取决于实际送入请求的 Token 数。推理需要重新计算多少前缀，则取决于缓存命中和服务的实现。跟踪日志体积变化时，分别记录这两项才看得出裁剪和缓存各自的效果。</p>
+<h3 id="第-5-课streaming-sse"><a class="markdownIt-Anchor" href="#第-5-课streaming-sse"></a> 第 5 课：Streaming / SSE</h3>
+<h4 id="做了什么-5"><a class="markdownIt-Anchor" href="#做了什么-5"></a> 做了什么</h4>
+<p>实现 SSE Parser、stream_chat 和流式 UI，理解网络块与 Token 的区别。</p>
+<p>Token、文本 delta、API chunk、SSE event、HTTP chunk、完整 Message 不一一对应。SSE 为 UTF-8 <code>text/event-stream</code>，空行分隔事件，多行 data 用换行连接，支持 event/id/retry 和注释；<code>[DONE]</code> 是部分 API 约定，不是 SSE 标准。HTTP/1.1 chunked 与 SSE 不同；WebSocket 是双向通信。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">parse_sse</span>(<span class="params">lines</span>):</span><br><span class="line">    data = []</span><br><span class="line">    <span class="keyword">for</span> raw <span class="keyword">in</span> lines:</span><br><span class="line">        line = raw.<span class="title function_ invoke__">decode</span>(<span class="string">&#x27;utf-8&#x27;</span>).<span class="title function_ invoke__">rstrip</span>(<span class="string">&#x27;\r\n&#x27;</span>)</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> line:</span><br><span class="line">            <span class="keyword">if</span> data:</span><br><span class="line">                <span class="keyword">yield</span> <span class="string">&#x27;\n&#x27;</span>.<span class="title function_ invoke__">join</span>(data)</span><br><span class="line">            data = []</span><br><span class="line">        <span class="keyword">elif</span> line.<span class="title function_ invoke__">startswith</span>(<span class="string">&#x27;:&#x27;</span>):</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            field, _, value = line.<span class="title function_ invoke__">partition</span>(<span class="string">&#x27;:&#x27;</span>)</span><br><span class="line">            <span class="keyword">if</span> value.<span class="title function_ invoke__">startswith</span>(<span class="string">&#x27; &#x27;</span>):</span><br><span class="line">                value = value[<span class="number">1</span>:]</span><br><span class="line">            <span class="keyword">if</span> field == <span class="string">&#x27;data&#x27;</span>:</span><br><span class="line">                data.<span class="title function_ invoke__">append</span>(value)</span><br></pre></td></tr></table></figure>
+<p>这是只处理 data 的简化版本，完整解析还需 event/id/retry、BOM、CR-only、连接恢复等。客户端按事件解析 JSON，聚合 <code>choices[].delta</code>，按 choice index/tool index 累积工具参数，完整后再解析校验执行。流式展示不等于提交历史；正常结束后保存完整 assistant message，异常保留 partial 状态。EOF 未收到预期终止事件应视为异常。重试可能产生重复输出、成本或副作用。</p>
+<h4 id="流式工具参数要等到完整再执行"><a class="markdownIt-Anchor" href="#流式工具参数要等到完整再执行"></a> 流式工具参数要等到完整再执行</h4>
+<p>例如某个工具的 JSON 参数分三次到达，依次为 <code>&#123;&quot;path&quot;:</code>、<code>&quot;calculator.py&quot;</code> 和 <code>&#125;</code>。前三个事件可以逐段拼入同一个缓冲区，按调用索引关联到正确工具。运行时收到完整调用并确认结束状态后，再解析得到 <code>&#123;&quot;path&quot;:&quot;calculator.py&quot;&#125;</code>。</p>
+<p>断流时，界面可保留已显示的文本，任务状态应把本次响应标为部分收到。若允许重试，为新的模型尝试分配独立记录，并重新累积它的事件。已经执行过的外部动作则沿原操作 ID 查验，从而避免流式重连触发重复执行。</p>
+<h3 id="第-6-课structured-output"><a class="markdownIt-Anchor" href="#第-6-课structured-output"></a> 第 6 课：Structured Output</h3>
+<h4 id="做了什么-6"><a class="markdownIt-Anchor" href="#做了什么-6"></a> 做了什么</h4>
+<p>学习 Prompt 约束、JSON Mode、JSON Schema 和约束解码，使用 Pydantic 验证输出。</p>
+<p>Prompt 不保证语法；JSON Mode 通常约束合法 JSON；严格 Schema 在支持的约束和正常完成条件下保证结构，不保证事实、业务合法性或权限。</p>
+<p>约束解码：根据已生成前缀的语法状态求合法 Token 集合 A_t，将非法 logits 置为负无穷，再采样并更新语法状态。Token 可能含多个字符/字节，必须检查整个 Token 是否仍可形成合法输出；EOS 仅在允许结束时可用。FSM、CFG、增量 parser 是可能实现，CFG 是文法而非 FSM 本身。并非所有 JSON Schema 约束都能用简单 CFG 表达。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> pydantic <span class="keyword">import</span> BaseModel, ConfigDict</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Task</span>(<span class="title class_ inherited__">BaseModel</span>):</span><br><span class="line">    model_config = ConfigDict(extra=<span class="string">&#x27;forbid&#x27;</span>, strict=<span class="literal">True</span>)</span><br><span class="line">    title: <span class="built_in">str</span></span><br><span class="line">    priority: <span class="built_in">int</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StudyPlan</span>(<span class="title class_ inherited__">BaseModel</span>):</span><br><span class="line">    model_config = ConfigDict(extra=<span class="string">&#x27;forbid&#x27;</span>, strict=<span class="literal">True</span>)</span><br><span class="line">    tasks: <span class="built_in">list</span>[Task]</span><br><span class="line"></span><br><span class="line">schema = StudyPlan.<span class="title function_ invoke__">model_json_schema</span>()</span><br><span class="line"><span class="comment"># 请求使用供应商支持的 strict schema 配置</span></span><br><span class="line"><span class="comment"># result = StudyPlan.model_validate_json(response_text)</span></span><br></pre></td></tr></table></figure>
+<h4 id="追问fsm-在哪里为什么推理引擎做-softmax"><a class="markdownIt-Anchor" href="#追问fsm-在哪里为什么推理引擎做-softmax"></a> 追问：FSM 在哪里？为什么推理引擎做 softmax？</h4>
+<p>语法 FSM 通常位于推理引擎的生成控制，不是 Transformer 可训练层；本地 generate 也可实现。Logits mask 限制词表候选，causal attention mask 限制可见位置。语法状态不是 KV Cache，更不是 Agent FSM。远程 Agent 传 schema、处理拒绝/截断/异常、验证业务规则；结构合法不等于授权。训练交叉熵可内部使用 log-softmax；推理 logits 处理后采样，greedy 可直接 argmax。</p>
+<h4 id="结构通过后继续验证业务条件"><a class="markdownIt-Anchor" href="#结构通过后继续验证业务条件"></a> 结构通过后继续验证业务条件</h4>
+<p>假设 Schema 只要求 <code>path</code> 和 <code>expected_revision</code> 为字符串。模型给出 <code>&#123;&quot;path&quot;:&quot;calculator.py&quot;,&quot;expected_revision&quot;:&quot;v1&quot;&#125;</code> 后，Schema 可以确认字段与类型。Runtime 再检查路径是否处于本次任务的授权范围，以及文件版本是否仍为 <code>v1</code>。执行器在真正写入前使用同一版本条件；如果文件已变成 <code>v2</code>，返回版本冲突，并把当前版本交给下一轮决策。</p>
+<p>同样的分层也适用于学习计划示例。Pydantic 确认优先级是整数，业务规则再决定允许的范围、任务 ID 是否重复，以及依赖项是否存在。</p>
+<h3 id="第-7-课token-usage-cost"><a class="markdownIt-Anchor" href="#第-7-课token-usage-cost"></a> 第 7 课：Token / Usage / Cost</h3>
+<h4 id="做了什么-7"><a class="markdownIt-Anchor" href="#做了什么-7"></a> 做了什么</h4>
+<p>实现 Usage Tracker、Cost Tracker、Budget Manager，区分单次容量与任务累计消耗。</p>
+<p>典型 usage：input=20K，cached input=15K，output=4K，reasoning=3K，则总24K，未缓存5K，命中率75%；cached 属于 input 子集，reasoning 可能属于 output 子集，不能重复相加。具体字段依服务。缺失 usage 是未知，不是零。</p>
+<p>若第 i 次输入 P_i=P0+(i−1)Δ，输出 O 固定，则累计 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo><mo>=</mo><mi>N</mi><mo stretchy="false">(</mo><mi>P</mi><mn>0</mn><mo>+</mo><mi>O</mi><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>N</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T(N)=N(P0+O)+\Delta N(N-1)/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">/</span><span class="mord">2</span></span></span></span>。这是跨调用历史增长的平方量级，不是单次 attention 的 O(T²d)。一次任务可有6次调用、累计输入151K、输出12.5K，最终用户可见回答仅500 Token。</p>
+<p>假设每百万 Token 未缓存$2、缓存$0.2、输出$8（非真实报价），上例费用=0.01+0.003+0.032=$0.045。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> decimal <span class="keyword">import</span> Decimal</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">estimate_cost</span>(<span class="params">input_tokens, cached, output, prices</span>):</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> <span class="number">0</span> &lt;= cached &lt;= input_tokens <span class="keyword">or</span> output &lt; <span class="number">0</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Invalid usage&#x27;</span>)</span><br><span class="line">    a,b,c = <span class="built_in">map</span>(Decimal, prices)</span><br><span class="line">    <span class="keyword">return</span> ((input_tokens-cached)*a + cached*b + output*c)/Decimal(<span class="number">1_000_000</span>)</span><br></pre></td></tr></table></figure>
+<p>Usage Tracker 按独立调用尝试记录 ID、状态、输入输出、缓存、推理；流式累计 usage 不重复相加。Budget Manager 调用前按未缓存输入及最大输出估算预留，调用后结算；未知费用需对账。并发需要原子预留。限制模型/工具调用、累计 Token、费用、时间、重试；Context Manager 负责单次容量。缓存折扣不减少逻辑输入长度。</p>
+<h4 id="把预算落实到尝试和预留"><a class="markdownIt-Anchor" href="#把预算落实到尝试和预留"></a> 把预算落实到尝试和预留</h4>
+<p>假设任务还剩 8000 Token 预算，本轮计划预留 3000 输入及 1200 输出，共 4200。若响应最终报告实际输入 2800、输出 600，本轮按 3400 结算，释放 800 的预留。任务剩余可用预算变为 4600。另一个并发请求在本轮结算前只能使用尚未预留的 3800。</p>
+<p>如果请求超时且暂时拿不到 usage，账本先将这次尝试标成待对账。任务总消耗、当前已预留、尚可分配预算这三个数字应能分别查询，避免一次失败被当成零成本。</p>
+<h3 id="第-8-课unified-llm-client"><a class="markdownIt-Anchor" href="#第-8-课unified-llm-client"></a> 第 8 课：Unified LLM Client</h3>
+<h4 id="做了什么-8"><a class="markdownIt-Anchor" href="#做了什么-8"></a> 做了什么</h4>
+<p>用 Adapter Pattern、依赖注入和 Protocol 隔离供应商协议。拆分 HTTP Transport、SSE Parser、Provider Adapter、Client、Accounting、Context、Runtime。</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">llm/</span><br><span class="line">  types.py, client.py, errors.py</span><br><span class="line">  providers/base.py, openai_compatible.py</span><br><span class="line">  transport/http.py, sse.py</span><br><span class="line">  accounting/usage.py, cost.py</span><br><span class="line">context/conversation.py, token_counter.py, context_manager.py</span><br><span class="line">runtime/budget_manager.py</span><br><span class="line">schemas.py, main.py, tests/test_client.py</span><br></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> dataclasses <span class="keyword">import</span> dataclass</span><br><span class="line"><span class="keyword">from</span> typing <span class="keyword">import</span> Protocol, Iterator</span><br><span class="line"><span class="meta">@dataclass(<span class="params">frozen=<span class="literal">True</span></span>)</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Message</span>:</span><br><span class="line">    role: <span class="built_in">str</span></span><br><span class="line">    content: <span class="built_in">str</span></span><br><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">LLMRequest</span>:</span><br><span class="line">    model: <span class="built_in">str</span></span><br><span class="line">    messages: <span class="built_in">list</span>[Message]</span><br><span class="line">    max_output_tokens: <span class="built_in">int</span> = <span class="number">1024</span></span><br><span class="line">    temperature: <span class="built_in">float</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line">    response_format: <span class="built_in">dict</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">LLMResponse</span>:</span><br><span class="line">    content: <span class="built_in">str</span> | <span class="literal">None</span></span><br><span class="line">    finish_reason: <span class="built_in">str</span> | <span class="literal">None</span></span><br><span class="line">    usage: <span class="built_in">dict</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line">    refusal: <span class="built_in">str</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StreamEvent</span>:</span><br><span class="line">    <span class="built_in">type</span>: <span class="built_in">str</span></span><br><span class="line">    text: <span class="built_in">str</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line">    usage: <span class="built_in">dict</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line">    finish_reason: <span class="built_in">str</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">LLMProvider</span>(<span class="title class_ inherited__">Protocol</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">complete</span>(<span class="params">self, request: LLMRequest</span>) -&gt; LLMResponse: ...</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">stream</span>(<span class="params">self, request: LLMRequest</span>) -&gt; Iterator[StreamEvent]: ...</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Client</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, provider: LLMProvider</span>):</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">provider</span> = provider</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">chat</span>(<span class="params">self, request</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.<span class="property">provider</span>.<span class="title function_ invoke__">complete</span>(request)</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">stream</span>(<span class="params">self, request</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.<span class="property">provider</span>.<span class="title function_ invoke__">stream</span>(request)</span><br></pre></td></tr></table></figure>
+<p>Provider Adapter 映射 max_output_tokens 到供应商字段（如 max_completion_tokens，须确认支持），处理 stream_options、response_format、拒绝、finish_reason、usage；HTTP 层处理连接和错误。结构化方法复用请求并验证 Pydantic；保留 usage 元数据，避免只返回解析对象而丢失计量。此文本版类型还不支持工具调用，后续需扩展 ToolCall/ToolResult。FakeProvider 测试正常响应、流式事件、异常 EOF、拒绝、缺失 usage、能力不支持；真实 API 集成测试另行进行。</p>
+<h4 id="统一接口时保留结束原因和能力差异"><a class="markdownIt-Anchor" href="#统一接口时保留结束原因和能力差异"></a> 统一接口时保留结束原因和能力差异</h4>
+<p>一个适配器测试可以给同一段假响应设置不同结果。正常结束时，返回文本、结束原因和可用的 usage。输出被截断时，保留已有文本并报告截断状态，让 Runtime 决定重试或收缩请求。流式连接提前断开时，发出可诊断的异常，供调用方保留部分文本和未决用量。</p>
+<p>若一个供应商端点缺少严格 Schema 或工具调用能力，适配器应让调用方识别该限制。这样上层可以选择有该能力的模型，或者走经过单独设计和验证的降级路径。</p>
+<h2 id="补充专题function-calling-tool-calling"><a class="markdownIt-Anchor" href="#补充专题function-calling-tool-calling"></a> 补充专题：Function Calling / Tool Calling</h2>
+<p>此前用户选择跳过逐节讲解，直接进入 Agent Loop；以下是已整理的专题知识，不代表实践验收完成。</p>
+<p>工具定义包括名称、描述、参数 JSON Schema；模型生成行动请求，Runtime 执行。tool_choice 的 auto/none/required 等含义依 API。Registry 将工具名映射到 schema、handler、权限；Executor 校验名称、参数、授权、超时、幂等性和预算。</p>
+<figure class="highlight json"><table><tr><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span><span class="attr">&quot;role&quot;</span><span class="punctuation">:</span><span class="string">&quot;assistant&quot;</span><span class="punctuation">,</span><span class="attr">&quot;tool_calls&quot;</span><span class="punctuation">:</span><span class="punctuation">[</span><span class="punctuation">&#123;</span><span class="attr">&quot;id&quot;</span><span class="punctuation">:</span><span class="string">&quot;call_1&quot;</span><span class="punctuation">,</span><span class="attr">&quot;type&quot;</span><span class="punctuation">:</span><span class="string">&quot;function&quot;</span><span class="punctuation">,</span><span class="attr">&quot;function&quot;</span><span class="punctuation">:</span><span class="punctuation">&#123;</span><span class="attr">&quot;name&quot;</span><span class="punctuation">:</span><span class="string">&quot;add&quot;</span><span class="punctuation">,</span><span class="attr">&quot;arguments&quot;</span><span class="punctuation">:</span><span class="string">&quot;&#123;\&quot;a\&quot;:2,\&quot;b\&quot;:3&#125;&quot;</span><span class="punctuation">&#125;</span><span class="punctuation">&#125;</span><span class="punctuation">]</span><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight json"><table><tr><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span><span class="attr">&quot;role&quot;</span><span class="punctuation">:</span><span class="string">&quot;tool&quot;</span><span class="punctuation">,</span><span class="attr">&quot;tool_call_id&quot;</span><span class="punctuation">:</span><span class="string">&quot;call_1&quot;</span><span class="punctuation">,</span><span class="attr">&quot;content&quot;</span><span class="punctuation">:</span><span class="string">&quot;&#123;\&quot;success\&quot;:true,\&quot;result\&quot;:5&#125;&quot;</span><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<p>调用 ID 用于协议关联，不自动等于业务幂等键。多个独立只读工具可并行；依赖、冲突或副作用需串行/协调。流式参数按 index 聚合，完整后校验。错误结果应结构化、可恢复性明确，不泄漏秘密或堆栈。工具输出是不可信数据。测试未知工具、错误参数、拒绝、超时、重复执行、结果关联和部分失败。</p>
+<h3 id="协议关联-id-与操作-id"><a class="markdownIt-Anchor" href="#协议关联-id-与操作-id"></a> 协议关联 ID 与操作 ID</h3>
+<p>以写文件为例，<code>call_02</code> 是模型请求中用于匹配工具响应的 ID。执行器为写入意图持久化 <code>op_patch_01</code>，并把它和目标路径、预期文件版本及补丁记录在一起。若写入之后连接中断，恢复时继续查验 <code>op_patch_01</code>。下一次模型请求即使给出另一个调用 ID，运行时仍可依据已保存的操作意图判断它是否是同一次逻辑动作。</p>
+<h2 id="第二阶段agent-runtime-与-harness"><a class="markdownIt-Anchor" href="#第二阶段agent-runtime-与-harness"></a> 第二阶段：Agent Runtime 与 Harness</h2>
+<p>以修复一个计算错误为例，工具返回的文件内容和测试结果会进入任务状态，为下一轮决策提供依据。到了任务末尾，Runtime 依据验收结果决定完成、继续执行或暂停。第 9–14 课依次补齐这条链路需要的组件。</p>
+<h3 id="第-9-课agent-loop-核心原理"><a class="markdownIt-Anchor" href="#第-9-课agent-loop-核心原理"></a> 第 9 课：Agent Loop 核心原理</h3>
+<h4 id="做了什么-9"><a class="markdownIt-Anchor" href="#做了什么-9"></a> 做了什么</h4>
+<p>从单轮 Chatbot 扩展到任务级反馈闭环，手写最小工具 Agent，理解模型调用与工具执行的职责。</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>t</mi></msub><mo>=</mo><mi>B</mi><mi>u</mi><mi>i</mi><mi>l</mi><mi>d</mi><mi>C</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>x</mi><mi>t</mi><mo stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>H</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><msub><mi>a</mi><mi>t</mi></msub><mo>∼</mo><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mi mathvariant="normal">∣</mi><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C_t=BuildContext(g,S_t,H_t,A_t),\quad a_t\sim\pi_\theta(a|C_t)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.07153em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord mathnormal">u</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">x</span><span class="mord mathnormal">t</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.05764em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.08125em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.07153em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>o</mi><mi>t</mi></msub><mo>=</mo><mi>E</mi><mi>x</mi><mi>e</mi><mi>c</mi><mi>u</mi><mi>t</mi><mi>e</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>U</mi><mi>p</mi><mi>d</mi><mi>a</mi><mi>t</mi><mi>e</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>a</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>o</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">o_t=Execute(a_t),\quad S_{t+1}=Update(S_t,a_t,o_t)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord mathnormal">x</span><span class="mord mathnormal">e</span><span class="mord mathnormal">c</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.05764em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mord mathnormal">p</span><span class="mord mathnormal">d</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.05764em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
+<p>历史追加行动与观察：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>H</mi><mi>t</mi></msub><mo>⊕</mo><mo stretchy="false">[</mo><msub><mi>a</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>o</mi><mi>t</mi></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">H_{t+1}=H_t\oplus[a_t,o_t]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.891661em;vertical-align:-0.208331em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.08125em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.08125em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span>。通常模型权重不变。一次用户 turn 可以包含多次模型调用，每次模型调用内部包含多个 Token 生成步骤。</p>
+<table>
+<thead>
+<tr>
+<th>循环</th>
+<th>粒度</th>
+<th>控制者</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generation Loop</td>
+<td>Token</td>
+<td>推理服务</td>
+<td>Token 序列、KV、语法状态</td>
+</tr>
+<tr>
+<td>Agent Loop</td>
+<td>决策与环境交互</td>
+<td>Runtime</td>
+<td>目标、历史、计划、预算、工具状态</td>
+</tr>
+</tbody>
+</table>
+<p>虚构 Coding Agent 示例：Call 1 读取 <a href="http://calculator.py">calculator.py</a>，发现 add 返回 a-b；Call 2 请求修改为 a+b；Call 3 请求运行测试，得到3 passed；Call 4 生成最终回答。一个用户任务、4次模型调用、3次工具调用。工具结果不是模型自己生成的真实环境证据。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> json</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">execute_add</span>(<span class="params">call</span>):</span><br><span class="line">    fn = call[<span class="string">&#x27;function&#x27;</span>]</span><br><span class="line">    <span class="keyword">if</span> fn[<span class="string">&#x27;name&#x27;</span>] != <span class="string">&#x27;add&#x27;</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Unknown tool&#x27;</span>)</span><br><span class="line">    args = json.<span class="title function_ invoke__">loads</span>(fn[<span class="string">&#x27;arguments&#x27;</span>])</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> <span class="built_in">isinstance</span>(args, <span class="built_in">dict</span>) <span class="keyword">or</span> <span class="built_in">set</span>(args) != &#123;<span class="string">&#x27;a&#x27;</span>,<span class="string">&#x27;b&#x27;</span>&#125;:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Invalid arguments&#x27;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">any</span>(<span class="built_in">type</span>(v) <span class="keyword">is</span> <span class="keyword">not</span> <span class="built_in">int</span> <span class="keyword">for</span> v <span class="keyword">in</span> args.<span class="title function_ invoke__">values</span>()):</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Expected integers&#x27;</span>)</span><br><span class="line">    <span class="keyword">return</span> args[<span class="string">&#x27;a&#x27;</span>] + args[<span class="string">&#x27;b&#x27;</span>]</span><br><span class="line"></span><br><span class="line">tools = [&#123;<span class="string">&#x27;type&#x27;</span>:<span class="string">&#x27;function&#x27;</span>,<span class="string">&#x27;function&#x27;</span>:&#123;</span><br><span class="line">    <span class="string">&#x27;name&#x27;</span>:<span class="string">&#x27;add&#x27;</span>,<span class="string">&#x27;description&#x27;</span>:<span class="string">&#x27;Add two integers&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;parameters&#x27;</span>:&#123;<span class="string">&#x27;type&#x27;</span>:<span class="string">&#x27;object&#x27;</span>,<span class="string">&#x27;properties&#x27;</span>:&#123;<span class="string">&#x27;a&#x27;</span>:&#123;<span class="string">&#x27;type&#x27;</span>:<span class="string">&#x27;integer&#x27;</span>&#125;,<span class="string">&#x27;b&#x27;</span>:&#123;<span class="string">&#x27;type&#x27;</span>:<span class="string">&#x27;integer&#x27;</span>&#125;&#125;,</span><br><span class="line">                  <span class="string">&#x27;required&#x27;</span>:[<span class="string">&#x27;a&#x27;</span>,<span class="string">&#x27;b&#x27;</span>],<span class="string">&#x27;additionalProperties&#x27;</span>:<span class="literal">False</span>&#125;&#125;&#125;]</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">run_agent</span>(<span class="params">client, goal, max_steps=<span class="number">10</span></span>):</span><br><span class="line">    messages = [&#123;<span class="string">&#x27;role&#x27;</span>:<span class="string">&#x27;system&#x27;</span>,<span class="string">&#x27;content&#x27;</span>:<span class="string">&#x27;Use add for arithmetic.&#x27;</span>&#125;,</span><br><span class="line">                &#123;<span class="string">&#x27;role&#x27;</span>:<span class="string">&#x27;user&#x27;</span>,<span class="string">&#x27;content&#x27;</span>:goal&#125;]</span><br><span class="line">    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(max_steps):</span><br><span class="line">        choice = client.<span class="title function_ invoke__">chat</span>(messages, tools=tools)[<span class="string">&#x27;choices&#x27;</span>][<span class="number">0</span>]</span><br><span class="line">        msg = choice[<span class="string">&#x27;message&#x27;</span>]</span><br><span class="line">        reason = choice[<span class="string">&#x27;finish_reason&#x27;</span>]</span><br><span class="line">        <span class="keyword">if</span> msg.<span class="title function_ invoke__">get</span>(<span class="string">&#x27;refusal&#x27;</span>) <span class="keyword">or</span> reason <span class="keyword">not</span> <span class="keyword">in</span> (<span class="string">&#x27;stop&#x27;</span>,<span class="string">&#x27;tool_calls&#x27;</span>):</span><br><span class="line">            <span class="keyword">raise</span> RuntimeError(<span class="string">&#x27;Incomplete or refused response&#x27;</span>)</span><br><span class="line">        messages.<span class="title function_ invoke__">append</span>(msg)</span><br><span class="line">        calls = msg.<span class="title function_ invoke__">get</span>(<span class="string">&#x27;tool_calls&#x27;</span>) <span class="keyword">or</span> []</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> calls:</span><br><span class="line">            <span class="keyword">if</span> reason != <span class="string">&#x27;stop&#x27;</span>:</span><br><span class="line">                <span class="keyword">raise</span> RuntimeError(<span class="string">&#x27;Missing tool calls&#x27;</span>)</span><br><span class="line">            <span class="keyword">return</span> msg.<span class="title function_ invoke__">get</span>(<span class="string">&#x27;content&#x27;</span>)</span><br><span class="line">        <span class="keyword">for</span> call <span class="keyword">in</span> calls:</span><br><span class="line">            <span class="keyword">try</span>:</span><br><span class="line">                obs = &#123;<span class="string">&#x27;success&#x27;</span>:<span class="literal">True</span>,<span class="string">&#x27;result&#x27;</span>:execute_add(call)&#125;</span><br><span class="line">            <span class="keyword">except</span> (ValueError, KeyError, TypeError):</span><br><span class="line">                obs = &#123;<span class="string">&#x27;success&#x27;</span>:<span class="literal">False</span>,<span class="string">&#x27;error&#x27;</span>:<span class="string">&#x27;Invalid tool request&#x27;</span>&#125;</span><br><span class="line">            messages.<span class="title function_ invoke__">append</span>(&#123;<span class="string">&#x27;role&#x27;</span>:<span class="string">&#x27;tool&#x27;</span>,<span class="string">&#x27;tool_call_id&#x27;</span>:call[<span class="string">&#x27;id&#x27;</span>],</span><br><span class="line">                             <span class="string">&#x27;content&#x27;</span>:json.<span class="title function_ invoke__">dumps</span>(obs)&#125;)</span><br><span class="line">    <span class="keyword">raise</span> RuntimeError(<span class="string">&#x27;Step limit exceeded&#x27;</span>)</span><br></pre></td></tr></table></figure>
+<p>此示例使用第1课原始字典客户端，不直接兼容第8课文本版统一类型。123+456+789=1368 可由两次 add 调用实现，模型可能选择其他顺序。Runtime 控制执行、权限、终止；Workflow 预定义路径，Agent 动态选择行动，两者可混合。生产还需预算、持久化、验证和错误分类。</p>
+<h4 id="四次模型调用分别消费了什么证据"><a class="markdownIt-Anchor" href="#四次模型调用分别消费了什么证据"></a> 四次模型调用分别消费了什么证据</h4>
+<table>
+<thead>
+<tr>
+<th>模型调用</th>
+<th>模型本轮可见的关键信息</th>
+<th>模型提出的动作</th>
+<th>Runtime 实际取得的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>用户目标、允许的路径、可用工具</td>
+<td>读取 <code>calculator.py</code></td>
+<td>文件版本 <code>v1</code>，函数体为 <code>return a - b</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>上一轮的读取调用及对应结果</td>
+<td>在 <code>v1</code> 应用补丁</td>
+<td>补丁成功，产物变为 <code>v2</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>补丁结果、验收条件</td>
+<td>针对 <code>v2</code> 运行测试</td>
+<td>测试进程正常退出，报告 <code>3 passed</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>当前版本、差异和测试结果</td>
+<td>请求结束任务</td>
+<td>Verifier 检查证据覆盖，然后决定任务状态</td>
+</tr>
+</tbody>
+</table>
+<p>前三轮工具完成后，Runtime 都要记录真实观察并更新任务状态。第四轮模型发出结束请求，Runtime 可通过现有的文件、差异和测试记录验收，无须把“完成”再当成一条模型生成的业务事实。</p>
+<h3 id="第-10-课context-builder"><a class="markdownIt-Anchor" href="#第-10-课context-builder"></a> 第 10 课：Context Builder</h3>
+<h4 id="做了什么-10"><a class="markdownIt-Anchor" href="#做了什么-10"></a> 做了什么</h4>
+<p>将 append-only messages 扩展为完整历史、工作上下文、状态、记忆与外部环境分离的架构。</p>
+<p>Context = Assemble(Instructions, SelectedHistory, State, Retrieval, Tools, Budget)。Agent 负责请求构建，模型服务负责模板化及 Tokenization；tools 可能是独立字段。三种策略：增量追加、每轮重建、混合（稳定前缀+摘要+近期组+动态状态）。</p>
+<h4 id="课堂追问coding-agent-写完代码后会把代码放进-context-吗"><a class="markdownIt-Anchor" href="#课堂追问coding-agent-写完代码后会把代码放进-context-吗"></a> 课堂追问：Coding Agent 写完代码后会把代码放进 Context 吗？</h4>
+<p>写文件调用参数可能含完整文件或局部 patch，工具结果可能仅返回成功；这些历史项可能进入后续 Context，但文件系统才是实际状态。旧 read_file 结果不会自动更新，外部修改、命令生成、截断、压缩都会造成差异。需要精确修改时重新读取、检查 diff、版本或测试。此为通用机制，不断言 Codex 的具体保留策略。</p>
+<h4 id="五种-context-engineering-操作"><a class="markdownIt-Anchor" href="#五种-context-engineering-操作"></a> 五种 Context Engineering 操作</h4>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>职责</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection</td>
+<td>从已有候选选择</td>
+<td>20个候选选5个</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>从信息源获取候选</td>
+<td>向量检索、BM25、SQL、文件搜索</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>有损压缩</td>
+<td>50K日志摘要</td>
+</tr>
+<tr>
+<td>Offloading</td>
+<td>外部化大数据</td>
+<td>保存日志路径及必要摘要</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>分离子任务上下文</td>
+<td>子 Agent 独立工作历史</td>
+</tr>
+</tbody>
+</table>
+<p>追问：Selection 与 Retrieval 区别？Retrieval 获取候选，Selection 决定哪些进入上下文；候选不必已经进入模型，数据源不必在磁盘，检索本身也含 top-k 选择，两者非严格互斥。</p>
+<h4 id="预算与-compaction"><a class="markdownIt-Anchor" href="#预算与-compaction"></a> 预算与 Compaction</h4>
+<p>128K窗口−16K输出−2048安全=112640；85%压缩阈值=95744（工程策略）。构建→计数→超阈值压缩旧组→重建→重新计数→仍超限则失败或外部化。压缩模型调用也消耗预算。摘要保留 goal、constraints、completed_actions、modified_files、verification、pending_tasks、artifact_references、失败证据。摘要有损，不能提升不可信内容权限。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> dataclasses <span class="keyword">import</span> dataclass, field</span><br><span class="line"><span class="keyword">from</span> copy <span class="keyword">import</span> deepcopy</span><br><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">AgentState</span>:</span><br><span class="line">    goal: <span class="built_in">str</span></span><br><span class="line">    summary: <span class="built_in">str</span> = <span class="string">&#x27;&#x27;</span></span><br><span class="line">    history: <span class="built_in">list</span> = field(default_factory=<span class="built_in">list</span>)</span><br><span class="line">    working_groups: <span class="built_in">list</span> = field(default_factory=<span class="built_in">list</span>)</span><br><span class="line">    facts: <span class="built_in">dict</span> = field(default_factory=<span class="built_in">dict</span>)</span><br><span class="line">    step: <span class="built_in">int</span> = <span class="number">0</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">append_interaction</span>(<span class="params">state, assistant, results</span>):</span><br><span class="line">    group = [assistant, *results]</span><br><span class="line">    state.<span class="property">history</span>.<span class="title function_ invoke__">extend</span>(deepcopy(group))</span><br><span class="line">    state.<span class="property">working_groups</span>.<span class="title function_ invoke__">append</span>(deepcopy(group))</span><br><span class="line">    state.<span class="property">step</span> += <span class="number">1</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">compact_history</span>(<span class="params">state, summarize, keep_recent=<span class="number">3</span></span>):</span><br><span class="line">    <span class="keyword">if</span> keep_recent &lt; <span class="number">1</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Invalid retention&#x27;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(state.<span class="property">working_groups</span>) &lt;= keep_recent:</span><br><span class="line">        <span class="keyword">return</span></span><br><span class="line">    old = state.<span class="property">working_group</span>s[:-keep_recent]</span><br><span class="line">    summary = summarize(state.<span class="property">goal</span>, state.<span class="property">summary</span>, old)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> <span class="built_in">isinstance</span>(summary, <span class="built_in">str</span>) <span class="keyword">or</span> <span class="keyword">not</span> summary.<span class="title function_ invoke__">strip</span>():</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Invalid summary&#x27;</span>)</span><br><span class="line">    state.<span class="property">summary</span> = summary</span><br><span class="line">    state.<span class="property">working_groups</span> = state.<span class="property">working_group</span>s[-keep_recent:]</span><br></pre></td></tr></table></figure>
+<p>Context Builder 将系统指令、目标、带来源标记的摘要、近期完整工具组、必要事实组装。完整历史不删除。稳定指令与工具定义有助 prefix cache；动态状态按需注入，权限和协议正确性优先于缓存命中。</p>
+<h4 id="压缩后的上下文长什么样"><a class="markdownIt-Anchor" href="#压缩后的上下文长什么样"></a> 压缩后的上下文长什么样</h4>
+<p>假设读取工具返回了整个模块和多页日志。后续模型此时只需修改一个函数，可以在工作上下文中保留下面的最小记录，并在需要精确核查时通过原引用取回证据。</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><span class="line">目标：修复 calculator.py 中 add(a, b) 的行为</span><br><span class="line">授权：可修改目标函数和对应测试</span><br><span class="line">已确认：calculator.py@v1 的函数体是 return a - b</span><br><span class="line">证据：读取调用 call_01 对应的工具结果</span><br><span class="line">待办：应用最小补丁，在新版本运行相关测试</span><br><span class="line">验收：实现正确、当前版本测试通过、变更范围符合授权</span><br></pre></td></tr></table></figure>
+<p>完整读取结果仍可通过历史记录找回。如果工作区已出现新写入，Context Builder 应把原观察标记为来自旧版本，下一轮以重新读取或重新核对差异取得的结果为准。</p>
+<h3 id="第-11-课react-reasoning-thinking-与-agent-决策"><a class="markdownIt-Anchor" href="#第-11-课react-reasoning-thinking-与-agent-决策"></a> 第 11 课：ReAct、Reasoning、Thinking 与 Agent 决策</h3>
+<h4 id="做了什么-11"><a class="markdownIt-Anchor" href="#做了什么-11"></a> 做了什么</h4>
+<p>理解 ReAct 原论文思想、工具选择、反馈适应、单阶段/双阶段决策，区分模型能力和 Agent 编排。</p>
+<p>ReAct（Yao 等，2022）将语言推理与环境行动交替结合。Reasoning-only 缺少外部事实，Acting-only 不显式生成推理轨迹；ReAct 用推理辅助行动、观察反馈辅助后续推理。原论文将语言推理视为扩展行动空间。现代工具调用可以实现类似反馈闭环，但并非所有 Function Calling Loop 都等同原论文 ReAct。</p>
+<p>教学分解：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mi>a</mi><mi mathvariant="normal">∣</mi><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>r</mi><mi mathvariant="normal">∣</mi><mi>C</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mi mathvariant="normal">∣</mi><mi>C</mi><mo separator="true">,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(r,a|C)=P(r|C)P(a|C,r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal">a</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mclose">)</span></span></span></span>。中间推理可成为行动生成条件，不需要额外神经网络层或独立 Reasoner。Transformer 的多层 Attention/FFN 经训练学习计算模式，预训练、SFT、RL 可形成或优化推理能力；没有统一固定 Reasoning Layer，完整机制仍在研究。更长推理不保证正确，生成解释不一定忠实反映内部计算。</p>
+<p>工具选择通常仍通过 LM Head 逐 Token 生成名称及参数，而非必须输出工具数维分类向量；具体模型可有其他路由机制。Schema 限制结构，不保证语义正确。Runtime 校验授权并执行。</p>
+<h4 id="课堂追问react-属于哪个-loop"><a class="markdownIt-Anchor" href="#课堂追问react-属于哪个-loop"></a> 课堂追问：ReAct 属于哪个 Loop？</h4>
+<p>整体属于 Agent Loop；Reasoning 和 Action Generation 可发生在 Generation Loop 内；Action Execution、Observation、State Update 属于 Runtime。模型生成结束后执行工具，再发起新模型调用。模型权重通常不变，反馈改变上下文，不等于强化学习或微调。</p>
+<h4 id="课堂追问只调用-gpt-开发-agent还需要实现-reasoning-和-action-吗"><a class="markdownIt-Anchor" href="#课堂追问只调用-gpt-开发-agent还需要实现-reasoning-和-action-吗"></a> 课堂追问：只调用 GPT 开发 Agent，还需要实现 Reasoning 和 Action 吗？</h4>
+<p>不需要重新实现模型推理和行动生成；需要提供上下文、工具定义，验证、执行、反馈、控制循环。独立 Reasoner/Planner 可选。托管 Agent 服务可能代管部分工具和循环，此处假设普通远程模型接口。</p>
+<h4 id="thinking-与-reasoning"><a class="markdownIt-Anchor" href="#thinking-与-reasoning"></a> Thinking 与 Reasoning</h4>
+<p>Thinking 是宽泛用语，Reasoning 更强调推断和求解；不是行业统一术语。模型内部 Thinking/Reasoning 可指额外推理计算；Reasoning Effort 是推理配置；Agent Thinking Stage 是独立编排阶段。两次调用都可能发生模型推理。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 单阶段</span></span><br><span class="line">response = llm(messages=context, tools=tools)</span><br><span class="line"><span class="comment"># 双阶段（概念伪代码）</span></span><br><span class="line">analysis = llm(messages=context + [analysis_request])  <span class="comment"># 不提供可调用工具</span></span><br><span class="line">response = llm(messages=context + [analysis_message(analysis), action_request], tools=tools)</span><br></pre></td></tr></table></figure>
+<p>不传 tools 仅限制原生工具请求，不保证推理更深。可以提供工具能力清单但禁用实际调用。双阶段增加调用、延迟、Token 和错误传播；复杂规划、连续失败、审查时按需触发。分析宜保存计划、证据、不确定性，而非要求公开完整内部思维链。</p>
+<h4 id="反馈与策略"><a class="markdownIt-Anchor" href="#反馈与策略"></a> 反馈与策略</h4>
+<p>示例：读取错误函数→修复→测试失败→检查失败用例→按需求调整→重新测试→验证完成。错误反馈应包含 error_type、事实、retryable、必要建议；权限不足不能绕过，临时只读超时可有限重试。模型选择错误工具可通过描述、工具筛选、状态、证据、验证改进。</p>
+<p>ReAct、CoT、Planning、Reflection、ToT、Verification 可组合，不是互斥 Agent 类型。单模型决策成本较低，多阶段 Planner/Reasoner/Executor/Verifier 更易独立测试但增加复杂度。</p>
+<h4 id="把测试失败组织成下一步能用的反馈"><a class="markdownIt-Anchor" href="#把测试失败组织成下一步能用的反馈"></a> 把测试失败组织成下一步能用的反馈</h4>
+<p>如果工具结果只写“测试失败”，模型很难决定先看需求、实现还是测试环境。一次可用的观察可以记录测试名称、输入、期望值、实际值与产物版本，例如 <code>test_add_negative</code> 在 <code>v2</code> 上输入 <code>(-2, 3)</code>，期望 <code>1</code>，实际 <code>5</code>。Runtime 再附上日志引用或可重试标记。</p>
+<p>同样是失败，测试断言和测试进程超时应触发不同决策。前者有具体反例，可用于检查实现；后者的验收仍是未知，下一步可先确认环境，或在预算内重跑一次。</p>
+<h3 id="第-12-课planning-replanning"><a class="markdownIt-Anchor" href="#第-12-课planning-replanning"></a> 第 12 课：Planning / Replanning</h3>
+<h4 id="做了什么-12"><a class="markdownIt-Anchor" href="#做了什么-12"></a> 做了什么</h4>
+<p>从局部行动升级到全局任务组织，学习 Plan Tool、Plan-and-Execute、List/Tree/DAG、调度和重新规划。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型规划能力</td>
+<td>提出任务分解与顺序</td>
+</tr>
+<tr>
+<td>Planner</td>
+<td>调用模型或算法生成计划</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>保存目标、节点、依赖、验收条件</td>
+</tr>
+<tr>
+<td>Plan Manager</td>
+<td>管理版本、状态和进度</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>确定可执行节点</td>
+</tr>
+<tr>
+<td>Executor</td>
+<td>执行行动</td>
+</tr>
+<tr>
+<td>Replanner</td>
+<td>根据新证据调整计划</td>
+</tr>
+</tbody>
+</table>
+<p>三种方式：隐式规划（不单独保存）、Plan Tool（模型按需 update_plan）、Plan-and-Execute（独立规划后调度）。可混合。Todo List 可能只是 Advisory Plan，也可能是 Enforced Plan，UI 展示不证明存在 DAG 调度器。</p>
+<p>List 表达顺序，Tree 表达父子分解，DAG 表达依赖。示例 A需求→B契约→C后端与D前端→E集成测试→F最终验证。C/D 可在 B 完成后并行，但还需检查资源冲突。若已完成集合 D_t，则 ready 节点为待执行且所有前驱属于 D_t 的节点。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> pydantic <span class="keyword">import</span> BaseModel, Field</span><br><span class="line"><span class="keyword">from</span> graphlib <span class="keyword">import</span> TopologicalSorter</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">TaskSpec</span>(<span class="title class_ inherited__">BaseModel</span>):</span><br><span class="line">    <span class="built_in">id</span>: <span class="built_in">str</span></span><br><span class="line">    title: <span class="built_in">str</span></span><br><span class="line">    description: <span class="built_in">str</span></span><br><span class="line">    dependencies: <span class="built_in">list</span>[<span class="built_in">str</span>] = Field(default_factory=<span class="built_in">list</span>)</span><br><span class="line">    acceptance_criteria: <span class="built_in">list</span>[<span class="built_in">str</span>]</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Plan</span>(<span class="title class_ inherited__">BaseModel</span>):</span><br><span class="line">    goal: <span class="built_in">str</span></span><br><span class="line">    tasks: <span class="built_in">list</span>[TaskSpec]</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">validate_plan</span>(<span class="params">plan</span>):</span><br><span class="line">    ids = [t.<span class="property">id</span> <span class="keyword">for</span> t <span class="keyword">in</span> plan.<span class="property">tasks</span>]</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> ids <span class="keyword">or</span> <span class="built_in">len</span>(ids) != <span class="built_in">len</span>(<span class="built_in">set</span>(ids)):</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Empty plan or duplicate IDs&#x27;</span>)</span><br><span class="line">    graph = &#123;t.<span class="property">id</span>:<span class="built_in">set</span>(t.<span class="property">dependencies</span>) <span class="keyword">for</span> t <span class="keyword">in</span> plan.<span class="property">tasks</span>&#125;</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">any</span>(<span class="keyword">not</span> deps.<span class="title function_ invoke__">issubset</span>(<span class="built_in">set</span>(ids)) <span class="keyword">for</span> deps <span class="keyword">in</span> graph.<span class="title function_ invoke__">values</span>()):</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Unknown dependency&#x27;</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">list</span>(TopologicalSorter(graph).<span class="title function_ invoke__">static_order</span>())</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">PlanManager</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, plan</span>):</span><br><span class="line">        validate_plan(plan)</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">plan</span> = plan</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">status</span> = &#123;t.<span class="property">id</span>:<span class="string">&#x27;pending&#x27;</span> <span class="keyword">for</span> t <span class="keyword">in</span> plan.<span class="property">tasks</span>&#125;</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">ready_tasks</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> [t <span class="keyword">for</span> t <span class="keyword">in</span> <span class="variable language_">self</span>.<span class="property">plan</span>.<span class="property">tasks</span> <span class="keyword">if</span> <span class="variable language_">self</span>.<span class="property">statu</span>s[t.<span class="property">id</span>]==<span class="string">&#x27;pending&#x27;</span></span><br><span class="line">                <span class="keyword">and</span> <span class="built_in">all</span>(<span class="variable language_">self</span>.<span class="property">statu</span>s[d]==<span class="string">&#x27;completed&#x27;</span> <span class="keyword">for</span> d <span class="keyword">in</span> t.<span class="property">dependencies</span>)]</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">start</span>(<span class="params">self, task_id</span>):</span><br><span class="line">        <span class="keyword">if</span> task_id <span class="keyword">not</span> <span class="keyword">in</span> &#123;t.<span class="property">id</span> <span class="keyword">for</span> t <span class="keyword">in</span> <span class="variable language_">self</span>.<span class="title function_ invoke__">ready_tasks</span>()&#125;:</span><br><span class="line">            <span class="keyword">raise</span> RuntimeError(<span class="string">&#x27;Task not ready&#x27;</span>)</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">statu</span>s[task_id] = <span class="string">&#x27;running&#x27;</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">complete</span>(<span class="params">self, task_id, verified</span>):</span><br><span class="line">        <span class="keyword">if</span> <span class="variable language_">self</span>.<span class="property">statu</span>s[task_id] != <span class="string">&#x27;running&#x27;</span>:</span><br><span class="line">            <span class="keyword">raise</span> RuntimeError(<span class="string">&#x27;Invalid state&#x27;</span>)</span><br><span class="line">        <span class="variable language_">self</span>.<span class="property">statu</span>s[task_id] = <span class="string">&#x27;completed&#x27;</span> <span class="keyword">if</span> verified <span class="keyword">else</span> <span class="string">&#x27;failed&#x27;</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">is_finished</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">all</span>(s==<span class="string">&#x27;completed&#x27;</span> <span class="keyword">for</span> s <span class="keyword">in</span> <span class="variable language_">self</span>.<span class="property">status</span>.<span class="title function_ invoke__">values</span>())</span><br></pre></td></tr></table></figure>
+<p>Plan Spec 由模型提出，Execution State 由 Runtime 根据证据维护。外层 Scheduler 选择子任务，内层 ReAct 执行，Verifier 验收后更新状态；不要求所有 Agent 都嵌套循环。3子任务×5模型调用×1000输出=15000输出 Token，不含额外规划验证。</p>
+<p>Replanning：临时错误有限 Retry；局部错误改变 Action；前提不成立、目标变化、新依赖或持续失败时 Replan。保留已验证成果，检查受影响下游节点、版本冲突与依赖，必要时重新验收。计划存于 State，短计划全量注入，长计划选择全局目标、当前节点、必要依赖、验收条件和进度；不必每轮重写。</p>
+<h4 id="按依赖关系重新打开受影响的工作"><a class="markdownIt-Anchor" href="#按依赖关系重新打开受影响的工作"></a> 按依赖关系重新打开受影响的工作</h4>
+<p>这个例子的计划可以是 <code>定位错误 → 修改函数 → 验证结果</code>，其中验证同时依赖实现版本和测试输入。若测试发现只漏了一个边界条件，可以修正当前补丁并重新验收。若用户新增要求，例如只允许整数并明确拒绝字符串，验收条件也要更新，计划版本相应增加。</p>
+<p>进入新计划版本后，原先已确认的文件位置仍然有用，旧测试报告则要和它对应的实现版本与验收版本一起保留。调度器可以据此保留定位结论，并重新打开受影响的修改和验证节点。</p>
+<h3 id="第-13-课agent-state-fsm-checkpoint-与-harness"><a class="markdownIt-Anchor" href="#第-13-课agent-state-fsm-checkpoint-与-harness"></a> 第 13 课：Agent State、FSM、Checkpoint 与 Harness</h3>
+<h4 id="做了什么-13"><a class="markdownIt-Anchor" href="#做了什么-13"></a> 做了什么</h4>
+<p>将任务执行从内存循环扩展到可恢复状态管理，学习合法状态转换、事件回放、工具副作用、幂等性与 Harness 边界。</p>
+<p>State 包含 task_id、goal、status、step、plan_version、当前节点、工具请求/结果、预算、审批、历史游标、产物引用、验证证据。History 记录过去，State 表示当前，Context 是模型输入视图，Memory 是可复用信息，Checkpoint 是持久恢复点。并非所有状态都进入模型。</p>
+<h4 id="fsm"><a class="markdownIt-Anchor" href="#fsm"></a> FSM</h4>
+<p>有限状态机 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi mathvariant="normal">Σ</mi><mo separator="true">,</mo><mi>δ</mi><mo separator="true">,</mo><msub><mi>q</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">M=(Q,\Sigma,\delta,q_0,F)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">Q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">Σ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mclose">)</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>δ</mi><mo stretchy="false">(</mo><msub><mi>q</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>e</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">q_{t+1}=\delta(q_t,e_t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.638891em;vertical-align:-0.208331em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。Agent 常用扩展 FSM，含数据和 guard。Agent FSM 管理任务事件，约束解码 FSM 管理 Token/字符语法，两者独立。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">TRANSITIONS = &#123;</span><br><span class="line">    (<span class="string">&#x27;initialized&#x27;</span>,<span class="string">&#x27;start&#x27;</span>):<span class="string">&#x27;ready&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;ready&#x27;</span>,<span class="string">&#x27;call_model&#x27;</span>):<span class="string">&#x27;llm_calling&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;llm_calling&#x27;</span>,<span class="string">&#x27;tool_requested&#x27;</span>):<span class="string">&#x27;action_ready&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;llm_calling&#x27;</span>,<span class="string">&#x27;finish_requested&#x27;</span>):<span class="string">&#x27;verifying&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;action_ready&#x27;</span>,<span class="string">&#x27;approval_required&#x27;</span>):<span class="string">&#x27;wait_approval&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;action_ready&#x27;</span>,<span class="string">&#x27;authorized&#x27;</span>):<span class="string">&#x27;tool_executing&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;wait_approval&#x27;</span>,<span class="string">&#x27;approved&#x27;</span>):<span class="string">&#x27;tool_executing&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;wait_approval&#x27;</span>,<span class="string">&#x27;denied&#x27;</span>):<span class="string">&#x27;ready&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;tool_executing&#x27;</span>,<span class="string">&#x27;result_saved&#x27;</span>):<span class="string">&#x27;ready&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;verifying&#x27;</span>,<span class="string">&#x27;passed&#x27;</span>):<span class="string">&#x27;completed&#x27;</span>,</span><br><span class="line">    (<span class="string">&#x27;verifying&#x27;</span>,<span class="string">&#x27;not_passed&#x27;</span>):<span class="string">&#x27;ready&#x27;</span>,</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">transition</span>(<span class="params">status, event</span>):</span><br><span class="line">    <span class="keyword">if</span> (status,event) <span class="keyword">not</span> <span class="keyword">in</span> TRANSITIONS:</span><br><span class="line">        <span class="keyword">raise</span> RuntimeError(<span class="string">&#x27;Invalid transition&#x27;</span>)</span><br><span class="line">    <span class="keyword">return</span> TRANSITIONS[status,event]</span><br></pre></td></tr></table></figure>
+<p>教学表省略失败、取消、暂停、恢复分支。审批必须绑定具体行动和参数，执行前再次校验授权。状态机不能替代权限、事务或并发控制。</p>
+<h4 id="checkpoint-与故障恢复"><a class="markdownIt-Anchor" href="#checkpoint-与故障恢复"></a> Checkpoint 与故障恢复</h4>
+<p>持久化 task ID、schema/state version、状态、计划、历史游标/摘要、待执行操作及结果、预算、审批、环境引用。恢复时核对环境版本、权限和未知操作。不必保存 KV Cache 或模型权重。Compaction 减少工作上下文，允许有损；Checkpoint 保存必要恢复信息，不能互相替代。</p>
+<p>关键故障窗口：保存操作意图→执行外部工具→保存结果。若工具成功但结果未保存，重启后不能把未知当失败。At-most-once 可能遗漏，at-least-once 可能重复，exactly-once 业务效果需要额外保证。Outbox 可原子保存本地状态与发送意图，不自动保证外部恰好一次。</p>
+<h4 id="追问idempotency-是什么"><a class="markdownIt-Anchor" href="#追问idempotency-是什么"></a> 追问：Idempotency 是什么？</h4>
+<p>同一逻辑操作重复执行与执行一次的预期业务效果相同：f(f(x))=f(x)。<code>balance=200</code> 幂等，<code>balance+=100</code> 不幂等。覆盖相同内容在无并发修改等条件下幂等，追加、发送邮件、创建订单通常不幂等。只读工具无修改副作用，但结果可能随环境变化。</p>
+<p>幂等键：为逻辑操作持久化稳定 operation_id，重试沿用相同 ID 和参数，执行端可靠去重。仅生成 UUID 不足以保证；查询→创建→保存 key 存在竞争与崩溃窗口，同库可用唯一约束与事务，外部服务需支持幂等或结果查询。若无法确认外部效果，暂停并对账，不盲目重试。Tool Call ID 与业务 Operation ID 不必相同。</p>
+<h4 id="event-sourcing"><a class="markdownIt-Anchor" href="#event-sourcing"></a> Event Sourcing</h4>
+<p>以持久事件为事实来源，Reducer 重建状态：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>R</mi><mi>e</mi><mi>d</mi><mi>u</mi><mi>c</mi><mi>e</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>e</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S_{t+1}=Reduce(S_t,e_t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.891661em;vertical-align:-0.208331em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.05764em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mord mathnormal">u</span><span class="mord mathnormal">c</span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.05764em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。Snapshot 加速回放。Event Replay 不重新执行工具。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">reduce_state</span>(<span class="params">state, event</span>):</span><br><span class="line">    s = state.<span class="title function_ invoke__">copy</span>()</span><br><span class="line">    <span class="keyword">match</span> event[<span class="string">&#x27;type&#x27;</span>]:</span><br><span class="line">        <span class="keyword">case</span> <span class="string">&#x27;TaskStarted&#x27;</span>: s[<span class="string">&#x27;status&#x27;</span>] = <span class="string">&#x27;running&#x27;</span></span><br><span class="line">        <span class="keyword">case</span> <span class="string">&#x27;ToolRequested&#x27;</span>: s[<span class="string">&#x27;pending_operation&#x27;</span>] = event[<span class="string">&#x27;operation_id&#x27;</span>]</span><br><span class="line">        <span class="keyword">case</span> <span class="string">&#x27;ToolSucceeded&#x27;</span>:</span><br><span class="line">            s[<span class="string">&#x27;pending_operation&#x27;</span>] = <span class="literal">None</span></span><br><span class="line">            s[<span class="string">&#x27;completed_operations&#x27;</span>] += <span class="number">1</span></span><br><span class="line">        <span class="keyword">case</span> <span class="string">&#x27;VerificationPassed&#x27;</span>: s[<span class="string">&#x27;verified&#x27;</span>] = <span class="literal">True</span></span><br><span class="line">        <span class="keyword">case</span> <span class="string">&#x27;TaskCompleted&#x27;</span>: s[<span class="string">&#x27;status&#x27;</span>] = <span class="string">&#x27;completed&#x27;</span></span><br><span class="line">        <span class="keyword">case</span> _: <span class="keyword">raise</span> ValueError(<span class="string">&#x27;Unknown event&#x27;</span>)</span><br><span class="line">    <span class="keyword">return</span> s</span><br></pre></td></tr></table></figure>
+<p>教学 reducer 假设事件有序且去重，生产需事件 ID、版本、合法转换、事务、schema 演进。并发使用乐观版本检查、锁/租约及必要 fencing。Pause 在安全边界保存状态；Resume 核对环境继续；Cancel 停止新行动并尝试取消在途操作，不自动回滚副作用。</p>
+<h4 id="追问agent-与-harness-有什么区别"><a class="markdownIt-Anchor" href="#追问agent-与-harness-有什么区别"></a> 追问：Agent 与 Harness 有什么区别？</h4>
+<p>Agent 是利用模型、行动、反馈完成目标的系统；Runtime 控制执行生命周期；Harness 是围绕模型的运行软件及支撑设施。广义 Agent≈Model+Harness，Harness 包含 Loop、Context、Tools、Planning、State、Memory、权限、验证；狭义 Harness 强调沙箱、权限、Checkpoint、Retry、Tracing、评估等运行支撑，与 Runtime 重叠。Harness Engineering 是工程方法，不是固定架构层级；Evaluation Harness 是评估支撑，不等于整个 Agent Harness。</p>
+<p>Context Engineering 管理模型输入；Memory Engineering 管理记忆生命周期；Harness Engineering 管理有效可靠执行；Agent Engineering 构建整体系统。相同 GPT 配合不同工具、上下文和控制机制可形成 Coding/Research/Personal Agent。远程模型开发者通常不必实现 Transformer、KV Cache、Generation Loop、内部 Reasoning，而重点实现外部系统。</p>
+<h4 id="故障演练文件写入后进程在保存结果前退出"><a class="markdownIt-Anchor" href="#故障演练文件写入后进程在保存结果前退出"></a> 故障演练：文件写入后，进程在保存结果前退出</h4>
+<table>
+<thead>
+<tr>
+<th>恢复时看到的状态</th>
+<th>如何判断</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件仍是 <code>v1</code>，执行端确认写入未发生</td>
+<td>已保存的补丁与预期版本仍一致</td>
+<td>在权限和预算有效的条件下，沿同一个 Operation ID 重试</td>
+</tr>
+<tr>
+<td>文件与预期补丁结果一致，差异和版本可核对</td>
+<td>当前状态已经满足该写入意图</td>
+<td>补记恢复过程和实际状态，继续运行测试</td>
+</tr>
+<tr>
+<td>文件发生其他修改，无法归属到该操作</td>
+<td>并发写入或执行结果仍未知</td>
+<td>保留现状并对账，核清后重新规划</td>
+</tr>
+</tbody>
+</table>
+<p>在这个文件示例里，可以用预期版本和内容差异判断目标状态。对于扣款、发邮件等无法仅靠本地文件确认效果的动作，还需要执行端支持通过操作 ID 查结果或去重。</p>
+<h3 id="第-14-课终止条件与任务验证"><a class="markdownIt-Anchor" href="#第-14-课终止条件与任务验证"></a> 第 14 课：终止条件与任务验证</h3>
+<h4 id="做了什么-14"><a class="markdownIt-Anchor" href="#做了什么-14"></a> 做了什么</h4>
+<p>设计 Completion Criteria、Verifier、Loop Detector、Budget Manager，区分正常完成与停止，整合完整执行骨架。</p>
+<p>Generation Loop 停止不等于子任务或整个任务完成。Final Answer 是声明，不是环境证据；False Completion 指未满足目标却宣称完成。Goal 描述目标，Plan 描述步骤，Acceptance Criteria 描述验收条件，Verification 检查实际证据。执行完所有步骤不保证结果正确。</p>
+<p>必要条件全部 PASS 才标记成功：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>m</mi><mi>p</mi><mi>l</mi><mi>e</mi><mi>t</mi><mi>e</mi><mi>d</mi><mo stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>⋀</mo><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Completed(S,E)=\bigwedge_i v_i(S,E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord mathnormal">o</span><span class="mord mathnormal">m</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.0497100000000001em;vertical-align:-0.29971000000000003em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:-0.0000050000000000050004em;">⋀</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.16195399999999993em;"><span style="top:-2.40029em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.29971000000000003em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:-0.03588em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mclose">)</span></span></span></span>。实际采用 PASS/FAIL/UNKNOWN；未验证不能当通过。测试只覆盖已定义条件，验证证据必须对应当前产物版本，修改后可能失效。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> dataclasses <span class="keyword">import</span> dataclass</span><br><span class="line"><span class="keyword">from</span> enum <span class="keyword">import</span> Enum</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Verdict</span>(<span class="built_in">str</span>, Enum):</span><br><span class="line">    PASS=<span class="string">&#x27;pass&#x27;</span></span><br><span class="line">    FAIL=<span class="string">&#x27;fail&#x27;</span></span><br><span class="line">    UNKNOWN=<span class="string">&#x27;unknown&#x27;</span></span><br><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">CheckResult</span>:</span><br><span class="line">    name: <span class="built_in">str</span></span><br><span class="line">    verdict: Verdict</span><br><span class="line">    evidence: <span class="built_in">str</span></span><br><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">VerificationResult</span>:</span><br><span class="line">    checks: <span class="built_in">list</span>[CheckResult]</span><br><span class="line"><span class="meta">    @property</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">success</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">bool</span>(<span class="variable language_">self</span>.<span class="property">checks</span>) <span class="keyword">and</span> <span class="built_in">all</span>(c.<span class="property">verdict</span> == Verdict.<span class="property">PASS</span> <span class="keyword">for</span> c <span class="keyword">in</span> <span class="variable language_">self</span>.<span class="property">checks</span>)</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Verifier</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, checks</span>): <span class="variable language_">self</span>.<span class="property">checks</span> = checks</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">verify</span>(<span class="params">self, state, environment</span>):</span><br><span class="line">        <span class="keyword">return</span> VerificationResult([c(state, environment) <span class="keyword">for</span> c <span class="keyword">in</span> <span class="variable language_">self</span>.<span class="property">checks</span>])</span><br></pre></td></tr></table></figure>
+<p>优先确定性检查（测试、编译、Schema、文件、数据库），开放语义可用 LLM judge 或人工审核；模型判断可能误判。Reflection 识别问题，Self-Correction 修改结果，Verification 检查验收；不必独立调用。Reflexion 是特定研究方法，强调反馈与语言反思记忆，不等同通用 Reflection。</p>
+<h4 id="停止与循环检测"><a class="markdownIt-Anchor" href="#停止与循环检测"></a> 停止与循环检测</h4>
+<p>COMPLETED、FAILED、BUDGET_EXHAUSTED、CANCELLED 与 BLOCKED/WAITING_APPROVAL 区分；后两者通常可恢复。硬限制由 Runtime 强制，软停止可依据完成请求、无进展等。预算含模型/工具次数、累计 Token、费用、墙钟时间、重试；验证和压缩也计入。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> hashlib, json</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">fingerprint</span>(<span class="params">tool, arguments, observation, env_version</span>):</span><br><span class="line">    payload = json.<span class="title function_ invoke__">dumps</span>([tool, arguments, observation, env_version],</span><br><span class="line">                         sort_keys=<span class="literal">True</span>, ensure_ascii=<span class="literal">False</span>)</span><br><span class="line">    <span class="keyword">return</span> hashlib.<span class="title function_ invoke__">sha256</span>(payload.<span class="title function_ invoke__">encode</span>()).<span class="title function_ invoke__">hexdigest</span>()</span><br></pre></td></tr></table></figure>
+<p>相同工具、参数、环境、结果连续出现可能无进展；重复 run_tests 在修改代码后合理。检测 repeated action/error、oscillation、no progress、replanning/reflection loop。三次相同失败仅教学阈值。检测后可改变策略、有限重试、Replan 或停止。指纹需规范化业务相关字段，不能仅靠 hash 保证检测所有循环。</p>
+<h4 id="verification-与-evaluation"><a class="markdownIt-Anchor" href="#verification-与-evaluation"></a> Verification 与 Evaluation</h4>
+<p>Verifier 针对单次任务验收；Evaluator 在测试集或生产监控衡量系统表现，可共享检查器。指标：成功率、虚假完成率、工具准确率、Token、成本、延迟、恢复成功率。LLM judge 需要校准；测试集应覆盖正常、失败、超时、权限、恢复和长任务。</p>
+<h4 id="综合-agent-loop接口级伪代码"><a class="markdownIt-Anchor" href="#综合-agent-loop接口级伪代码"></a> 综合 Agent Loop（接口级伪代码）</h4>
+<p><img src="https://pic1.imgdb.cn/i/035GIIbiW4kyKAuM7qhWXM.png" alt="工具调用的执行与恢复流程图，展示校验、审批、结果对账及任务验收" /></p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">run_agent</span>(<span class="params">state</span>):</span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="keyword">if</span> state.<span class="property">cancel_requested</span>:</span><br><span class="line">            <span class="keyword">return</span> finish(state, <span class="string">&#x27;cancelled&#x27;</span>)</span><br><span class="line">        <span class="keyword">if</span> budget.<span class="title function_ invoke__">exhausted</span>():</span><br><span class="line">            <span class="keyword">return</span> finish(state, <span class="string">&#x27;budget_exhausted&#x27;</span>)</span><br><span class="line">        context = context_builder.<span class="title function_ invoke__">build</span>(state)</span><br><span class="line">        response = call_model_with_budget(context)</span><br><span class="line">        decision = parse_decision(response)</span><br><span class="line">        <span class="keyword">if</span> decision.<span class="property">type</span> == <span class="string">&#x27;finish&#x27;</span>:</span><br><span class="line">            result = verifier.<span class="title function_ invoke__">verify</span>(state, environment)</span><br><span class="line">            <span class="keyword">if</span> result.<span class="property">success</span>:</span><br><span class="line">                <span class="keyword">return</span> finish(state, <span class="string">&#x27;completed&#x27;</span>)</span><br><span class="line">            state.<span class="title function_ invoke__">add_observation</span>(result)</span><br><span class="line">            checkpoint.<span class="title function_ invoke__">save</span>(state)</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        <span class="keyword">if</span> loop_detector.<span class="title function_ invoke__">is_stuck</span>(state, decision):</span><br><span class="line">            <span class="keyword">return</span> finish(state, <span class="string">&#x27;blocked&#x27;</span>)</span><br><span class="line">        observation = executor.<span class="title function_ invoke__">execute</span>(decision)</span><br><span class="line">        state.<span class="title function_ invoke__">update</span>(decision, observation)</span><br><span class="line">        checkpoint.<span class="title function_ invoke__">save</span>(state)</span><br></pre></td></tr></table></figure>
+<p>生产实现必须在调用前预留预算，处理拒绝、截断、异常、审批、取消；工具意图先持久化，未知副作用对账，状态与结果事务化，避免仅在执行后 checkpoint 的崩溃窗口。此处不是可直接部署的完整项目。</p>
+<h4 id="用证据表决定任务究竟能否结束"><a class="markdownIt-Anchor" href="#用证据表决定任务究竟能否结束"></a> 用证据表决定任务究竟能否结束</h4>
+<table>
+<thead>
+<tr>
+<th>验收条件</th>
+<th>当前证据</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add(a, b)</code> 实现加法</td>
+<td><code>v2</code> 的函数差异显示 <code>return a + b</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>正数、零、负数的代表用例通过</td>
+<td>测试结果 <code>3 passed</code>，记录指向 <code>v2</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>改动限定在授权范围</td>
+<td>当前工作区差异仅涉及目标函数和相关测试</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>如果测试结束后文件又从 <code>v2</code> 改成了 <code>v3</code>，验证器应把“当前版本的测试结果”标为 UNKNOWN，直到相关测试为 <code>v3</code> 提供证据。若此时任务预算已经耗尽，结束记录可以同时说明停止原因为预算耗尽、保留了哪些产物，以及哪条验收条件还待确认。</p>
+<h2 id="总结模块职责与后续实践"><a class="markdownIt-Anchor" href="#总结模块职责与后续实践"></a> 总结：模块职责与后续实践</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>输入</th>
+<th>输出 / 职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context Builder</td>
+<td>历史、目标、状态、检索、工具</td>
+<td>本轮模型请求</td>
+</tr>
+<tr>
+<td>LLM Client</td>
+<td>统一请求</td>
+<td>响应、工具请求、usage、事件</td>
+</tr>
+<tr>
+<td>Planner</td>
+<td>目标、环境证据</td>
+<td>计划提案</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>计划与状态</td>
+<td>可执行节点</td>
+</tr>
+<tr>
+<td>Tool Registry / Executor</td>
+<td>工具请求</td>
+<td>校验、授权、执行、观察</td>
+</tr>
+<tr>
+<td>State Manager / FSM</td>
+<td>事件</td>
+<td>合法状态转换</td>
+</tr>
+<tr>
+<td>Checkpoint / Operation Store</td>
+<td>状态、操作意图与结果</td>
+<td>恢复、对账</td>
+</tr>
+<tr>
+<td>Budget Manager</td>
+<td>用量、限制</td>
+<td>预留、结算、停止</td>
+</tr>
+<tr>
+<td>Loop Detector</td>
+<td>行动、结果、环境版本</td>
+<td>无进展信号</td>
+</tr>
+<tr>
+<td>Verifier</td>
+<td>产物、验收条件、证据</td>
+<td>PASS/FAIL/UNKNOWN</td>
+</tr>
+<tr>
+<td>Evaluation Harness</td>
+<td>测试任务集</td>
+<td>系统质量指标</td>
+</tr>
+</tbody>
+</table>
+<p>第15课计划：整合最小 Coding Agent，直接使用远程 LLM API，不依赖 Agent 框架。目录建议 <a href="http://main.py">main.py</a>；llm/client.py、<a href="http://types.py">types.py</a>；agent/runtime.py、<a href="http://state.py">state.py</a>、context_builder.py、<a href="http://planner.py">planner.py</a>、<a href="http://verifier.py">verifier.py</a>、loop_detector.py；tools/registry.py、<a href="http://executor.py">executor.py</a>、<a href="http://filesystem.py">filesystem.py</a>、<a href="http://terminal.py">terminal.py</a>；harness/sandbox.py、<a href="http://permissions.py">permissions.py</a>、<a href="http://checkpoint.py">checkpoint.py</a>、<a href="http://budget.py">budget.py</a>、<a href="http://tracing.py">tracing.py</a>；tests/。尚未实际实施，不应标记为完成。</p>
+<h2 id="复习自测答案"><a class="markdownIt-Anchor" href="#复习自测答案"></a> 复习自测（答案）</h2>
+<ol>
+<li>为什么 EOS 不会让 Transformer 自动停止？它是 Token，外部生成控制检测后退出。</li>
+<li>为什么旧 Q 不需要缓存？因果 mask 使旧位置不受新位置影响，新 Q 只需历史 K/V。</li>
+<li>重建 messages 是否必然破坏 prefix cache？否，取决于有效 Token 前缀及缓存条件。</li>
+<li>Schema 合法是否等于工具选择正确？否，还需语义和权限验证。</li>
+<li>ReAct 在哪个循环？整体 Agent Loop，推理与行动生成可在 Generation Loop。</li>
+<li>Thinking Stage 是否必需？否，模型可单次调用完成推理和行动生成。</li>
+<li>Plan Tree 与 DAG 区别？分解与依赖；调度可确定性计算。</li>
+<li>Checkpoint 是否保存 KV？通常不需要；应保存任务与操作状态。</li>
+<li>超时后是否直接重试？不能一概而论，需幂等或对账。</li>
+<li>Event Replay 是否重跑工具？否，只重建状态。</li>
+<li>Final Answer 是否证明任务成功？否，需要验收证据。</li>
+<li>Agent 与 Harness 区别？完整任务系统与围绕模型的运行软件/支撑，范围有广狭定义。</li>
+</ol>
+<h2 id="资料索引"><a class="markdownIt-Anchor" href="#资料索引"></a> 资料索引</h2>
+<h3 id="已有-notion-笔记本次汇总依据"><a class="markdownIt-Anchor" href="#已有-notion-笔记本次汇总依据"></a> 已有 Notion 笔记（本次汇总依据）</h3>
+<ul>
+<li><a href="https://app.notion.com/p/439258a4ea9581d09254c64d1589ac78">05｜LLM API 与 Messages</a></li>
+<li><a href="https://app.notion.com/p/439258a4ea95810694cbfaf866debdba">06｜Function Calling / Tool Calling</a></li>
+<li><a href="https://app.notion.com/p/439258a4ea95812db6c1e3485a23cf92">07｜Agent Loop</a></li>
+<li><a href="https://app.notion.com/p/439258a4ea9581ac9fbbd2282eb2d80c">Agent Reasoning 与 Planning</a></li>
+<li><a href="https://app.notion.com/p/434258a4ea9581b7b210f7771083d4ab">知识体系总纲</a></li>
+</ul>
+<h3 id="论文与官方资料课堂参考链接"><a class="markdownIt-Anchor" href="#论文与官方资料课堂参考链接"></a> 论文与官方资料（课堂参考链接）</h3>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP RFC 9110</a>、<a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">SSE WHATWG</a>、<a href="https://docs.python.org/3/library/urllib.request.html">Python urllib</a></li>
+<li><a href="https://huggingface.co/docs/transformers/chat_templating">HF Chat Templates</a>、<a href="https://huggingface.co/docs/transformers/main/en/main_classes/text_generation">Generation</a>、<a href="https://huggingface.co/docs/transformers/main/cache_explanation">KV Cache</a></li>
+<li><a href="https://arxiv.org/abs/1911.02150">MQA</a>、<a href="https://arxiv.org/abs/2305.13245">GQA</a>、<a href="https://arxiv.org/abs/2205.14135">FlashAttention</a>、<a href="https://arxiv.org/abs/2307.08691">FlashAttention-2</a>、<a href="https://arxiv.org/abs/2309.06180">PagedAttention</a>、<a href="https://docs.vllm.ai/en/latest/design/prefix_caching.html">vLLM Prefix Cache</a></li>
+<li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a>、<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Context Engineering</a></li>
+<li><a href="https://json-schema.org/learn/getting-started-step-by-step">JSON Schema</a>、<a href="https://docs.pydantic.dev/latest/">Pydantic</a>、<a href="https://arxiv.org/abs/2411.15100">XGrammar</a></li>
+<li><a href="https://arxiv.org/abs/2201.11903">CoT</a>、<a href="https://arxiv.org/abs/2210.03629">ReAct</a>、<a href="https://github.com/ysymyth/ReAct">ReAct 官方实现</a>、<a href="https://arxiv.org/abs/2305.04091">Plan-and-Solve</a>、<a href="https://arxiv.org/abs/2305.10601">ToT</a>、<a href="https://arxiv.org/abs/2312.04511">LLMCompiler</a></li>
+<li><a href="https://arxiv.org/abs/2303.11366">Reflexion</a>、<a href="https://arxiv.org/abs/2303.17651">Self-Refine</a>、<a href="https://www.swebench.com/">SWE-bench</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building Effective Agents</a>、<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">Long-running Agent Harnesses</a></li>
+<li><a href="https://docs.python.org/3/library/graphlib.html">Python graphlib</a>、<a href="https://docs.temporal.io/">Temporal</a>、<a href="https://martinfowler.com/eaaDev/EventSourcing.html">Event Sourcing</a>、<a href="https://www.sqlite.org/lang_transaction.html">SQLite Transactions</a>、<a href="https://microservices.io/patterns/data/transactional-outbox.html">Transactional Outbox</a></li>
+</ul>
+<p>说明：本文件是课程与知识库的整理版，不是逐字聊天记录。早期课程依据现有课程摘要和 Notion 笔记重建，代码为教学重组，未进行真实 API 或完整项目集成测试。未读取本地仓库或 Codex 历史；未将文件上传 Notion。</p>
+]]></content>
+      <categories>
+        <category>Agent</category>
+      </categories>
+      <tags>
+        <tag>Agent Harness</tag>
+        <tag>上下文管理</tag>
+        <tag>Agent Engineering</tag>
+        <tag>LLM</tag>
+      </tags>
   </entry>
   <entry>
     <title>Transformer 论文精读与从零实现：完整学习过程记录</title>
